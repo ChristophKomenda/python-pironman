@@ -225,3 +225,17 @@ async def test_invalid_timeout():
     async with aiohttp.ClientSession() as session:
         with pytest.raises(ValueError):
             PironmanClient(HOST, session, timeout=0)
+
+
+async def test_bracketed_ipv6():
+    """Accept an explicitly bracketed IPv6 host."""
+    async with aiohttp.ClientSession() as session:
+        client = PironmanClient("[::1]", session)
+
+        with aioresponses() as mocked:
+            mocked.get(
+                "http://[::1]:34001/api/v1.0/get-data",
+                payload={"status": True, "data": {}},
+            )
+
+            assert await client.async_get_data() == {}

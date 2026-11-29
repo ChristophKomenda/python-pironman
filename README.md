@@ -48,6 +48,19 @@ No Home Assistant dependency is required.
 The network endpoint is optional on older API versions.
 Persistent device identity remains pending upstream review.
 
+## Device identity and capabilities
+
+Read typed device metadata using:
+
+    python examples/read_metadata.py 192.0.2.10
+
+Persistent device UID support is optional.
+
+Model identifiers are never used as physical device IDs.
+Missing capability information is represented as unknown.
+
+See [Device identity](docs/device-identity.md).
+
 ## Related projects
 
 - [Pironman HACS integration](https://github.com/ChristophKomenda/pironman5-homeassistant-container)
