@@ -35,7 +35,7 @@ async def main() -> None:
         else:
             print("Peripherals:", ", ".join(sorted(info.peripherals)))
 
-        for capability in ("oled", "rgb", "storage"):
+        for capability in ("oled", "ws2812", "storage"):
             print(f"Supports {capability}:", info.supports(capability))
 
         print("Device metadata validation: PASS")
