@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.0
 
 - Initialize standalone Python package.
 - Add CI, packaging and development tooling.
@@ -18,3 +18,9 @@
 - Accept optional upstream device UID.
 - Distinguish unknown from unsupported capabilities.
 - Add model and identity validation tests.
+
+- Prepare initial public release.
+- Add GitHub Trusted Publishing workflow.
+- Validate installed wheel and package metadata.
+- Require complete statement coverage in CI.
+- Add release documentation and security policy.

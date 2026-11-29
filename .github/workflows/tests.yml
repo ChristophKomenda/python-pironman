@@ -37,7 +37,7 @@ jobs:
         run: mypy src
 
       - name: Tests
-        run: pytest --cov=pironman --cov-report=term-missing
+        run: pytest --cov=pironman --cov-report=term-missing --cov-fail-under=100
 
       - name: Build distribution
         run: python -m build
