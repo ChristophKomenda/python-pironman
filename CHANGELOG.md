@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.2.0
+
+- Add eleven supported POST endpoints.
+- Add typed fan, RGB and OLED controls.
+- Validate control arguments before sending requests.
+- Preserve existing read-only API methods.
+- Add HTTP integration and error handling tests.
+- Do not automatically retry hardware write operations.
+- Exclude destructive system operations from the write API.
+
+
 ## Unreleased
 
 - Modernize GitHub Actions to Node.js 24.

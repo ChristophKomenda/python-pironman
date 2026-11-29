@@ -22,7 +22,7 @@ and independent Python applications.
 - Structured API, connection and timeout exceptions.
 - IPv4 and IPv6 support.
 - Externally managed HTTP sessions.
-- Read-only hardware monitoring.
+- Hardware monitoring and explicit device controls.
 - No Home Assistant dependency.
 
 ## Installation
@@ -84,7 +84,25 @@ The library never closes externally managed sessions.
 The network endpoint may not be available on older
 firmware versions.
 
-The library does not modify hardware settings.
+GET methods do not modify hardware settings.
+Explicit write methods are documented separately.
+
+## Hardware controls
+
+Version 0.2.0 introduces explicit asynchronous write methods
+for fan, RGB and OLED controls.
+
+Examples of supported methods:
+
+    await client.async_set_rgb_brightness(50)
+    await client.async_set_oled_enabled(True)
+    await client.async_set_fan_mode(3)
+
+These examples change hardware settings.
+
+Always verify device capabilities before performing writes.
+
+See [Write API](docs/write-api.md).
 
 ## Device identity and capabilities
 
