@@ -15,7 +15,11 @@ SunFounder Pironman hardware REST API.
 
 ## Status
 
-Early development. Not yet published on PyPI.
+Version 0.1.0 is prepared for initial publication on PyPI.
+
+Physical hardware validation has been completed on two Pironman 5 Max devices running API version 1.3.21.
+
+Recognition of other Pironman models does not establish verified hardware compatibility.
 
 This project is independently maintained and is not an
 official SunFounder or Home Assistant integration.
