@@ -20,6 +20,34 @@ Early development. Not yet published on PyPI.
 This project is independently maintained and is not an
 official SunFounder or Home Assistant integration.
 
+## Usage
+
+Install the development package in a virtual environment:
+
+    pip install -e .
+
+Read basic device information:
+
+    python examples/read_device.py 192.0.2.10
+
+Replace the example address with the actual Pironman host.
+
+The caller owns the aiohttp ClientSession.
+The library never closes externally managed sessions.
+
+### Supported endpoints
+
+- GET /api/v1.0/get-device-info
+- GET /api/v1.0/get-data
+- GET /api/v1.0/get-config
+- GET /api/v1.0/get-ips
+
+The initial implementation is read-only.
+No Home Assistant dependency is required.
+
+The network endpoint is optional on older API versions.
+Persistent device identity remains pending upstream review.
+
 ## Related projects
 
 - [Pironman HACS integration](https://github.com/ChristophKomenda/pironman5-homeassistant-container)

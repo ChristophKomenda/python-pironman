@@ -14,7 +14,8 @@ authors = [
     { name = "Christoph Komenda" }
 ]
 dependencies = [
-    "aiohttp>=3.10,<4"
+    "aiohttp>=3.10,<4",
+    "yarl>=1.12,<2"
 ]
 classifiers = [
     "Development Status :: 2 - Pre-Alpha",
@@ -27,7 +28,6 @@ test = [
     "pytest",
     "pytest-asyncio",
     "pytest-cov",
-    "aioresponses",
     "ruff",
     "mypy",
     "build",
