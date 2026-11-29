@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Modernize GitHub Actions to Node.js 24.
+- Update README for the published PyPI package.
+- Document installation, hardware validation and public API.
+
+
 ## 0.1.0
 
 - Initialize standalone Python package.
