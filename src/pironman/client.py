@@ -6,6 +6,7 @@ import aiohttp
 from yarl import URL
 
 from .const import API_PATH, DEFAULT_PORT, DEFAULT_TIMEOUT
+from .device import PironmanDeviceInfo
 from .exceptions import (
     PironmanAPIError,
     PironmanConnectionError,
@@ -112,3 +113,8 @@ class PironmanClient:
     async def async_get_ips(self) -> object:
         """Return optional network interface information."""
         return await self._async_get("get-ips")
+
+    async def async_get_device_metadata(self) -> PironmanDeviceInfo:
+        """Return typed device identity and capability metadata."""
+        data = await self.async_get_device_info()
+        return PironmanDeviceInfo.from_api(data)
