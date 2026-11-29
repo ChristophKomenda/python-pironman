@@ -1,75 +1,202 @@
 # Python Pironman
 
+[![PyPI](https://img.shields.io/pypi/v/python-pironman)](https://pypi.org/project/python-pironman/)
+[![Python](https://img.shields.io/pypi/pyversions/python-pironman)](https://pypi.org/project/python-pironman/)
+[![Tests](https://github.com/ChristophKomenda/python-pironman/actions/workflows/tests.yml/badge.svg)](https://github.com/ChristophKomenda/python-pironman/actions/workflows/tests.yml)
+[![License](https://img.shields.io/github/license/ChristophKomenda/python-pironman)](LICENSE)
+[![GitHub Release](https://img.shields.io/github/v/release/ChristophKomenda/python-pironman)](https://github.com/ChristophKomenda/python-pironman/releases)
+
 An independent asynchronous Python library for the local
 SunFounder Pironman hardware REST API.
 
-## Project goals
+Designed for Home Assistant integrations, local monitoring
+and independent Python applications.
+
+## Features
 
 - Asynchronous HTTP communication using aiohttp.
-- Typed device metadata and hardware capabilities.
-- Read-only monitoring as the initial implementation.
-- Support for externally managed HTTP sessions.
-- Consistent API error handling.
-- Automated tests and hardware validation.
-- Reusable by Home Assistant and other Python applications.
+- Local REST API access without cloud dependencies.
+- Typed device identity and capability metadata.
+- Automatic Pironman model detection.
+- Optional vendor-provided persistent device identity.
+- Structured API, connection and timeout exceptions.
+- IPv4 and IPv6 support.
+- Externally managed HTTP sessions.
+- Read-only hardware monitoring.
+- No Home Assistant dependency.
 
-## Status
+## Installation
 
-Version 0.1.0 is prepared for initial publication on PyPI.
+Requires Python 3.12 or newer.
 
-Physical hardware validation has been completed on two Pironman 5 Max devices running API version 1.3.21.
+Install from PyPI, preferably in a virtual environment:
 
-Recognition of other Pironman models does not establish verified hardware compatibility.
+    python -m pip install python-pironman
 
-This project is independently maintained and is not an
-official SunFounder or Home Assistant integration.
+Install a specific version:
 
-## Usage
+    python -m pip install python-pironman==0.1.0
 
-Install the development package in a virtual environment:
+- [PyPI package](https://pypi.org/project/python-pironman/)
+- [Initial release v0.1.0](https://github.com/ChristophKomenda/python-pironman/releases/tag/v0.1.0)
 
-    pip install -e .
+## Quick start
 
-Read basic device information:
+Create a Python script using the following example:
 
-    python examples/read_device.py 192.0.2.10
+    import asyncio
+    import aiohttp
+
+    from pironman import PironmanClient
+
+
+    async def main():
+        async with aiohttp.ClientSession() as session:
+            client = PironmanClient("192.0.2.10", session)
+
+            info = await client.async_get_device_metadata()
+            measurements = await client.async_get_data()
+
+            print(info.name)
+            print(info.model)
+            print(info.version)
+            print(measurements)
+
+
+    asyncio.run(main())
 
 Replace the example address with the actual Pironman host.
+
+The default REST API port is 34001.
 
 The caller owns the aiohttp ClientSession.
 The library never closes externally managed sessions.
 
-### Supported endpoints
+## Supported REST endpoints
 
-- GET /api/v1.0/get-device-info
-- GET /api/v1.0/get-data
-- GET /api/v1.0/get-config
-- GET /api/v1.0/get-ips
+| Method | Endpoint |
+| --- | --- |
+| GET | /api/v1.0/get-device-info |
+| GET | /api/v1.0/get-data |
+| GET | /api/v1.0/get-config |
+| GET | /api/v1.0/get-ips |
 
-The initial implementation is read-only.
-No Home Assistant dependency is required.
+The network endpoint may not be available on older
+firmware versions.
 
-The network endpoint is optional on older API versions.
-Persistent device identity remains pending upstream review.
+The library does not modify hardware settings.
 
 ## Device identity and capabilities
 
-Read typed device metadata using:
+Typed device metadata is available through
+async_get_device_metadata.
 
-    python examples/read_metadata.py 192.0.2.10
+Recognized model identifiers include:
+
+| Model | Recognition | Physical validation |
+| --- | --- | --- |
+| Pironman 5 | Supported | Not yet tested |
+| Pironman 5 Mini | Supported | Not yet tested |
+| Pironman 5 Max | Supported | Passed |
+| Pironman 5 Pro Max | Supported | Not yet tested |
+
+Model recognition does not establish hardware compatibility.
+
+Capability checks distinguish supported, unsupported
+and unknown peripherals.
+
+Examples of vendor capability names include oled,
+ws2812 and storage.
 
 Persistent device UID support is optional.
 
 Model identifiers are never used as physical device IDs.
-Missing capability information is represented as unknown.
+No synthetic persistent hardware identifiers are generated.
 
 See [Device identity](docs/device-identity.md).
 
-## Related projects
+## Hardware validation
 
-- [Pironman HACS integration](https://github.com/ChristophKomenda/pironman5-homeassistant-container)
+Version 0.1.0 was validated on two separate physical
+Pironman 5 Max devices running API version 1.3.21.
+
+| Validation | Device A | Device B |
+| --- | --- | --- |
+| Connection | Local | Remote LAN |
+| Measurement fields | 36 | 47 |
+| Read-only REST API | Passed | Passed |
+| Model detection | Passed | Passed |
+| OLED capability | Supported | Supported |
+| WS2812 capability | Supported | Supported |
+| Storage capability | Supported | Supported |
+
+The published PyPI package was installed in a clean
+Python environment and tested against both devices.
+
+See [Hardware validation](docs/hardware-validation.md).
+
+## Quality and testing
+
+The initial release includes:
+
+- 85 automated tests.
+- 100 percent statement coverage.
+- Python 3.12, 3.13 and 3.14 CI testing.
+- Strict mypy type checking.
+- Ruff linting and formatting.
+- Real local HTTP integration tests.
+- Wheel and source distribution validation.
+- Clean package installation testing.
+- Automated PyPI Trusted Publishing.
+
+Statement coverage does not guarantee complete
+branch coverage or absence of defects.
+
+## Development
+
+Clone the repository:
+
+    git clone https://github.com/ChristophKomenda/python-pironman.git
+    cd python-pironman
+
+Create a development environment:
+
+    python -m venv .venv
+    source .venv/bin/activate
+    python -m pip install -e ".[test]"
+
+Run the test suite:
+
+    pytest --cov=pironman --cov-report=term-missing
+
+Read hardware data:
+
+    python examples/read_device.py 192.0.2.10
+
+Read typed hardware metadata:
+
+    python examples/read_metadata.py 192.0.2.10
+
+## Documentation
+
+- [Architecture](docs/architecture.md)
+- [Device identity](docs/device-identity.md)
+- [Hardware validation](docs/hardware-validation.md)
+- [Release process](docs/releasing.md)
+- [Contributing](CONTRIBUTING.md)
+- [Security policy](SECURITY.md)
+
+## Ecosystem
+
+- [Pironman Home Assistant HACS integration](https://github.com/ChristophKomenda/pironman5-homeassistant-container)
 - [SunFounder Pironman software](https://github.com/sunfounder/pironman5)
 - [Upstream device identity proposal](https://github.com/sunfounder/pironman5/pull/130)
+
+The long-term goal is to support an official Home Assistant
+Core integration through this standalone library.
+
+This is an independently maintained project.
+It is not an official SunFounder or Home Assistant product.
 
 ## License
 
