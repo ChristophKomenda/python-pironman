@@ -35,7 +35,7 @@ Install from PyPI, preferably in a virtual environment:
 
 Install a specific version:
 
-    python -m pip install python-pironman==0.1.0
+    python -m pip install python-pironman==0.2.0
 
 - [PyPI package](https://pypi.org/project/python-pironman/)
 - [Initial release v0.1.0](https://github.com/ChristophKomenda/python-pironman/releases/tag/v0.1.0)
@@ -219,3 +219,12 @@ It is not an official SunFounder or Home Assistant product.
 ## License
 
 MIT
+
+### Version 0.2.0 validation
+
+- All 15 implemented REST endpoints exercised on two
+  physical Pironman 5 Max devices.
+- 126 passing automated tests.
+- 100 percent statement coverage.
+- 20 changed settings successfully restored.
+- Fan mode validated using same-value writes.

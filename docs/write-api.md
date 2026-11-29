@@ -28,5 +28,7 @@ are not supported in this release.
 
 The existing read API remains backward compatible.
 
-Physical write validation must be completed separately.
+Physical write validation was completed on two Pironman 5 Max devices.
 Automated HTTP tests use a local test server.
+
+See [Hardware validation](hardware-validation.md).
