@@ -402,6 +402,25 @@ require further validation.
 Consumers should pin dependency versions and review
 release notes before upgrading.
 
+## Live API conformance testing
+
+Validate a real Pironman REST API against the public SDK
+contracts using an opt-in, read-only hardware test suite.
+
+Designed for vendor developers, integration maintainers
+and hardware testers.
+
+- Standard and strict compatibility profiles.
+- Device metadata and model recognition.
+- Measurement and configuration contracts.
+- Ethernet identity and capability validation.
+- Repeated and concurrent read operations.
+- JUnit XML and reduced JSON reports.
+
+No hardware settings are modified.
+
+See the [Live API Conformance Suite](conformance/README.md).
+
 ## Documentation
 
 | Resource | Purpose |
