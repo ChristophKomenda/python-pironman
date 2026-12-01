@@ -1,95 +1,147 @@
-# Pironman Live API Conformance Suite
+# Pironman Live API Conformance Toolkit
 
-**Validate the real Pironman REST API before shipping
-new software or integration releases.**
+**Validate real hardware APIs. Catch regressions.
+Release with greater confidence.**
 
-An independent, read-only compatibility test suite
-built on the python-pironman SDK.
+An independent, read-only API testing toolkit for
+SunFounder Pironman hardware, powered by python-pironman.
 
-## Who is it for?
+[SDK overview](../README.md) ·
+[Quick start](#quick-start) ·
+[Compatibility profiles](#compatibility-profiles) ·
+[Troubleshooting](#troubleshooting) ·
+[Vendor compatibility guide](COMPATIBILITY.md)
 
-- SunFounder and vendor API developers.
-- Home Assistant integration maintainers.
-- Hardware testers.
-- Python SDK consumers.
-- Local infrastructure and IoT developers.
+## At a glance
 
-## Safety
+| Capability | Benefit |
+| --- | --- |
+| 13 live API tests | Reproducible device validation |
+| Standard and strict profiles | Flexible compatibility checks |
+| Read-only requests | Preserve hardware configuration |
+| Reduced JSON reports | Machine-readable results |
+| Compatibility comparison | Detect software regressions |
+| Optional PyPI installation | No repository checkout needed |
 
-The suite only uses read-only SDK methods.
+Version 0.4.0 was validated using the published PyPI
+package on two physical Pironman 5 Max devices.
 
-It does not change:
+All 26 strict-profile live test executions passed.
 
-- Fan modes.
-- RGB settings.
-- OLED configuration.
-- System power state.
-- Network configuration.
+[View release evidence](https://github.com/ChristophKomenda/python-pironman/releases/tag/v0.4.0)
 
-An explicit target host is required.
-No automatic network scanning is performed.
+## Quick start
 
-Use only devices you own or are authorized to test.
+### 1. Prepare your environment
 
-## Installation
+You need:
 
-Clone the SDK repository and install its development
-dependencies using Python 3.12 or newer:
+- Python 3.12 or newer.
+- An authorized Pironman device.
+- Running SunFounder Pironman software.
+- Network access to the REST API, normally port 34001.
+
+### 2. Install
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-python -m pip install -e ".[test]"
+python -m pip install "python-pironman[conformance]==0.4.0"
 ```
 
-## Installable CLI
-
-The conformance toolkit can be installed using the
-optional conformance dependency group.
-
-For source development:
+Verify the installed version:
 
 ```bash
-python -m pip install -e ".[conformance]"
+pironman-conformance --version
 ```
 
-Install the published v0.4.0 toolkit:
+### 3. Validate a device
 
 ```bash
-python -m pip install "python-pironman[conformance]"
+pironman-conformance \
+    --host 192.0.2.10 \
+    --output device-report.json
 ```
 
-Validate a physical device:
+Replace the example address with your actual device.
+
+Use the default standard profile when investigating
+an older or unfamiliar vendor software version.
+
+### 4. Run strict validation
 
 ```bash
 pironman-conformance \
     --host 192.0.2.10 \
     --model max \
     --strict \
-    --output device-report.json
+    --output strict-report.json
 ```
 
-Convert existing JUnit reports:
+Adjust the model to match the tested hardware.
 
-```bash
-pironman-report results.xml --output report.json
-```
+The strict profile requires additional identity,
+capability and software metadata.
 
-Compare vendor compatibility records:
+Use a new report filename for each validation.
+The live CLI does not overwrite existing reports.
 
-```bash
-pironman-compatibility compare baseline.json candidate.json \
-    --output comparison.json
-```
+## Available commands
 
-The live command requires an explicit hardware target.
-It performs read-only requests and uses the same
-13 conformance tests as the repository-based workflow.
+| Command | Purpose |
+| --- | --- |
+| `pironman-conformance --help` | Discover live test options |
+| `pironman-report --help` | Convert JUnit reports |
+| `pironman-compatibility --help` | Record and compare compatibility |
 
-The output includes the SDK version, selected profile
-and expected model. Existing report files are preserved.
+## Safety and privacy
 
-Exit codes:
+The live suite only performs GET requests.
+
+It does not modify fan, RGB, OLED, network or
+system power settings.
+
+An explicit target host is required.
+There is no automatic network discovery.
+
+Use only devices you own or are authorized to test.
+
+Reduced JSON reports omit raw API payloads.
+Review all reports before publishing them.
+
+## Compatibility profiles
+
+| Validation | Standard | Strict |
+| --- | --- | --- |
+| Required read endpoints | Required | Required |
+| Optional network metadata | May skip | Required |
+| Recognized model | Required if specified | Required |
+| Software version | Optional | Required |
+| Peripheral metadata | May skip | Required |
+| Valid Ethernet identity candidate | May skip | Required |
+| Unexpected API failures | Fail | Fail |
+
+Start with the standard profile for compatibility
+investigations.
+
+Use the strict profile for controlled release
+validation where the required metadata is expected.
+
+A strict-profile failure does not automatically mean
+the hardware itself is defective.
+
+Older vendor software may lack optional API features.
+
+## Understand your result
+
+| Outcome | Meaning |
+| --- | --- |
+| `passed` | All executed checks passed without skips |
+| `passed_with_skips` | Available checks passed; some were skipped |
+| `failed` | One or more checks failed or errored |
+| `not_tested` | No successful tests were executed |
+
+### Live CLI exit codes
 
 | Code | Meaning |
 | --- | --- |
@@ -98,54 +150,49 @@ Exit codes:
 | 2 | Invalid arguments or no successful tests |
 | 3 | Execution or reporting error |
 
-No raw API payloads are exported by the live command.
+For release gates that require complete validation,
+check that the JSON outcome is `passed` and that no
+tests were skipped.
 
-The optional conformance dependencies are not installed
-for normal SDK consumers.
+## Troubleshooting
 
-## Quick start
+| Symptom | What to check |
+| --- | --- |
+| Connection failure | Device address, network access and running vendor service |
+| HTTP error | REST API availability and vendor software version |
+| Unexpected model | Expected model argument and reported device metadata |
+| Missing peripheral metadata | Vendor software support; try the standard profile |
+| Invalid Ethernet identity | Availability of a valid globally administered unicast Ethernet MAC |
+| Report already exists | Choose a new output filename |
+| Missing optional dependencies | Install the `[conformance]` extra |
+| Command not found | Activate the Python virtual environment |
 
-Run against a real Pironman device:
+Inspect available command options using
+`pironman-conformance --help`.
+
+## Source-based testing
+
+Developers working from a repository checkout can
+run the same live suite directly through pytest.
 
 ```bash
-pytest conformance/ \
+git clone https://github.com/ChristophKomenda/python-pironman.git
+cd python-pironman
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -e ".[test,conformance]"
+```
+
+Run the standard profile:
+
+```bash
+python -m pytest conformance/ \
     --pironman-host 192.0.2.10 \
     --pironman-model max \
     -v
 ```
 
-Replace the example address with your actual device.
-
-## Compatibility profiles
-
-### Standard profile
-
-The default profile validates required read endpoints.
-
-Unavailable optional capabilities or identity
-information may be reported as skipped.
-
-Unexpected API and transport failures fail the test.
-
-### Strict profile
-
-Use strict mode to require recognized model metadata,
-software version, peripheral metadata and a valid
-Ethernet identity candidate.
-
-```bash
-pytest conformance/ \
-    --pironman-host 192.0.2.10 \
-    --pironman-model max \
-    --pironman-strict \
-    -v
-```
-
-Strict mode is a specific validation profile,
-not a universal compatibility requirement.
-
-Older vendor software may not expose all optional
-metadata required by the strict profile.
+Add `--pironman-strict` for strict validation.
 
 ## Reporting
 
@@ -205,7 +252,13 @@ physical Pironman 5 Max devices.
 
 **Combined result: 26/26 successful live API tests.**
 
-Validated source commit: `1eb64b2537a638d50c657d79b903f67357db3cbd`.
+Initial validated source commit: `1eb64b2537a638d50c657d79b903f67357db3cbd`.
+
+Final v0.4.0 production validation was repeated using the published PyPI wheel.
+
+Release commit: `5c4ce9f9ae9eb1a2fd0605fb5240f2b926c651d6`.
+
+See the [published release](https://github.com/ChristophKomenda/python-pironman/releases/tag/v0.4.0).
 
 The validation includes metadata, measurements,
 configuration, capabilities, Ethernet identity,

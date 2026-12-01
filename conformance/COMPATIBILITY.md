@@ -1,85 +1,243 @@
-# Vendor Compatibility Matrix
+# Pironman Vendor Compatibility & Regression Testing
 
-Compare Pironman REST API conformance results across
-vendor software releases using reproducible test records.
+**Know what changed before shipping a new API version.**
+
+Compare Pironman REST API behavior across vendor
+software releases using repeatable conformance reports.
+
+Designed for hardware vendors, QA engineers,
+integration maintainers and CI/CD workflows.
+
+[SDK overview](../README.md) ·
+[Conformance guide](README.md) ·
+[Regression workflow](#regression-workflow) ·
+[Interpret results](#interpret-results)
+
+## What this solves
+
+A new vendor software release can introduce an API
+regression even when the total number of passing tests
+remains unchanged.
+
+The compatibility engine compares individual test
+results rather than only aggregate pass counts.
+
+It detects newly failing contracts, improvements,
+missing tests and incompatible test configurations.
 
 All comparison operations are offline.
-No hardware requests or configuration changes occur.
 
-## 1. Create a compatibility record
+## Workflow overview
 
-Generate a reduced JSON report using the existing
-live conformance suite.
+```text
+Current vendor software
+        |
+        v
+Read-only conformance report
+        |
+        v
+Baseline compatibility record
+        |
+        |  Repeat with candidate software
+        v
+Candidate compatibility record
+        |
+        v
+Individual test comparison
+        |
+        +-- JSON regression report
+        +-- Markdown compatibility matrix
+        +-- CI exit status
+```
 
-Attach the tested hardware and software metadata:
+## Before you begin
+
+Install the toolkit:
 
 ```bash
-python -m conformance.compatibility record \
-    conformance-report.json \
-    --model max \
-    --software-version EXAMPLE-VERSION \
-    --sdk-version 0.3.1 \
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install "python-pironman[conformance]==0.4.0"
+```
+
+For meaningful comparisons, keep these values
+consistent between baseline and candidate:
+
+| Dimension | Requirement |
+| --- | --- |
+| Hardware model | Same model |
+| SDK version | Same version |
+| Test profile | Same profile |
+| Suite revision | Same revision |
+| Vendor software version | Version being compared |
+
+Use comparable hardware configurations.
+
+Software version, hardware model and suite revision
+labels are operator-supplied and are not independently
+verified by the compatibility engine.
+
+## Regression workflow
+
+### 1. Define your test configuration
+
+```bash
+HOST="192.0.2.10"
+MODEL="max"
+SDK_VERSION="0.4.0"
+SUITE_REVISION="v0.4.0"
+BASELINE_VERSION="REPLACE-WITH-ACTUAL-VERSION"
+```
+
+Replace the example address and version with the
+actual authorized hardware target and vendor version.
+
+The suite revision label above refers to the unmodified
+test suite distributed with python-pironman v0.4.0.
+
+For modified or source-based suites, use an exact
+revision identifier, such as a Git commit SHA.
+
+### 2. Capture the baseline
+
+```bash
+pironman-conformance \
+    --host "$HOST" \
+    --model "$MODEL" \
+    --strict \
+    --output baseline-report.json
+```
+
+Create a compatibility record:
+
+```bash
+pironman-compatibility record baseline-report.json \
+    --model "$MODEL" \
+    --software-version "$BASELINE_VERSION" \
+    --sdk-version "$SDK_VERSION" \
     --profile strict \
-    --suite-revision "$(git rev-parse HEAD)" \
+    --suite-revision "$SUITE_REVISION" \
     --output baseline.json
 ```
 
-Replace EXAMPLE-VERSION with the actual tested
-SunFounder software version.
+Review the report and approve the baseline before
+using it as a release reference.
 
-Version labels and hardware metadata are supplied
-by the operator and are not independently verified.
+### 3. Validate the candidate software
 
-## 2. Test a new vendor software version
+Deploy the candidate vendor software to an
+authorized test device using the vendor's
+normal update procedure.
 
-Run the same suite, SDK version and compatibility
-profile against the candidate vendor software.
-
-Create a second compatibility record with the
-candidate software version.
-
-Do not change the test suite revision between
-baseline and candidate validation.
-
-## 3. Detect regressions
+Use the same hardware model, SDK version, profile
+and test suite revision.
 
 ```bash
-python -m conformance.compatibility compare \
+CANDIDATE_VERSION="REPLACE-WITH-CANDIDATE-VERSION"
+
+pironman-conformance \
+    --host "$HOST" \
+    --model "$MODEL" \
+    --strict \
+    --output candidate-report.json
+```
+
+Create the corresponding record:
+
+```bash
+pironman-compatibility record candidate-report.json \
+    --model "$MODEL" \
+    --software-version "$CANDIDATE_VERSION" \
+    --sdk-version "$SDK_VERSION" \
+    --profile strict \
+    --suite-revision "$SUITE_REVISION" \
+    --output candidate.json
+```
+
+A failed validation can still produce a report.
+
+Review nonzero exit codes. Do not ignore execution
+or reporting errors, and do not reuse stale files.
+
+### 4. Compare individual test outcomes
+
+```bash
+pironman-compatibility compare \
     baseline.json \
     candidate.json \
     --output comparison.json
 ```
 
-The comparison detects:
+The comparison report lists:
 
-- Previously passing tests that now fail or skip.
-- Newly failing tests that were previously skipped.
-- Previously failing or skipped tests that now pass.
-- Missing and newly introduced tests.
-- Persistent candidate failures.
-- Other changes requiring manual review.
+- Regressions.
+- Improvements.
+- Missing tests.
+- Added tests.
+- Unresolved failures.
+- Other changes requiring review.
 
-Comparisons require matching hardware model,
-SDK version, compatibility profile and suite revision.
+## Interpret results
+
+| Comparison outcome | Meaning |
+| --- | --- |
+| `unchanged` | No detected test outcome changes |
+| `improved` | Improvements without a blocking outcome |
+| `regression` | Previously passing checks now fail or skip, or previously skipped checks now fail |
+| `incomplete_comparison` | Tests are missing or newly introduced |
+| `candidate_failed` | Candidate failures remain |
+| `changed_requires_review` | Other transitions require investigation |
 
 Completely untested reports cannot be compared.
 
-## 4. Generate a compatibility matrix
+An unchanged or improved result is not proof of
+universal compatibility. Optional tests may
+remain skipped.
+
+## Generate a compatibility matrix
 
 ```bash
-python -m conformance.compatibility matrix \
+pironman-compatibility matrix \
     baseline.json \
     candidate.json \
     --output compatibility-matrix.md
 ```
 
-A matrix can contain multiple hardware models
-and test profiles.
+Example output:
 
-Unlike direct comparisons, a matrix is intended
-for displaying independent validation results.
+| Hardware | Vendor version | SDK | Profile | Passed | Result |
+| --- | --- | --- | --- | ---: | --- |
+| max | example-a | 0.4.0 | strict | 13/13 | passed |
+| max | example-b | 0.4.0 | strict | 12/13 | failed |
 
-## Exit codes
+Illustrative data, not measured vendor release results.
+
+Matrices can display independent validation records
+across multiple hardware models and profiles.
+
+Direct regression comparisons require matching
+comparison dimensions.
+
+## CI/CD integration
+
+A suggested release validation workflow:
+
+1. Store an approved baseline compatibility record.
+2. Run candidate conformance on authorized test hardware.
+3. Save the candidate report as a CI artifact.
+4. Generate the candidate compatibility record.
+5. Compare the candidate against the baseline.
+6. Block or review releases with regressions.
+7. Generate a Markdown compatibility matrix.
+8. Approve a new baseline only after reviewing results.
+
+Retain failed reports for investigation.
+
+For strict release gates, require a fully passing
+candidate report in addition to an acceptable
+comparison outcome.
+
+## Compatibility command exit codes
 
 | Code | Meaning |
 | --- | --- |
@@ -87,22 +245,31 @@ for displaying independent validation results.
 | 1 | Failed validation or comparison requiring review |
 | 2 | Invalid input, incompatible comparison or file error |
 
-An unchanged comparison does not imply full hardware
-compatibility when optional tests remain skipped.
+Successful matrix generation does not establish
+that every included compatibility record passed.
 
-A passing matrix-generation command does not mean
-all included hardware records passed.
+The compatibility toolkit does not access hardware
+during record comparison or matrix generation.
 
-## CI integration
+## Limitations
 
-Store compatibility records as CI artifacts.
-Compare the candidate report against the approved
-baseline before releasing new vendor software.
+This toolkit measures SDK-level API compatibility.
 
-Only use authorized hardware targets when generating
-the underlying live conformance reports.
+It does not establish measurement accuracy, physical
+write behavior or universal hardware compatibility.
 
-Review reports before publishing them.
+A passing report is not an official vendor certification.
 
-This independently maintained toolkit does not
-constitute official SunFounder certification.
+Review reports and metadata before publishing them.
+
+## Collaborate
+
+Hardware vendors and integration maintainers are
+welcome to contribute reproducible compatibility
+results and API improvements.
+
+[Report an issue](https://github.com/ChristophKomenda/python-pironman/issues) ·
+[Contributing guidelines](../CONTRIBUTING.md) ·
+[Release history](https://github.com/ChristophKomenda/python-pironman/releases)
+
+Independently maintained and MIT licensed.
