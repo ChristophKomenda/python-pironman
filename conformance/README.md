@@ -128,6 +128,32 @@ hardware validation.
 | Concurrent reads | Concurrent access |
 | Reporting | JUnit and reduced JSON |
 
+## Physical hardware validation
+
+Validated on December 1, 2026 using two independent
+physical Pironman 5 Max devices.
+
+| Validation | Primary | Secondary |
+| --- | --- | --- |
+| Compatibility profile | Strict | Strict |
+| Live API tests | 13/13 | 13/13 |
+| Failures | 0 | 0 |
+| Skipped tests | 0 | 0 |
+| Hardware writes | None | None |
+| Result | PASS | PASS |
+
+**Combined result: 26/26 successful live API tests.**
+
+Validated source commit: `1eb64b2537a638d50c657d79b903f67357db3cbd`.
+
+The validation includes metadata, measurements,
+configuration, capabilities, Ethernet identity,
+repeatability and concurrent read operations.
+
+These results establish SDK-level API compatibility
+for the tested devices and software configuration.
+They do not constitute universal hardware certification.
+
 ## Limitations
 
 This suite tests compatibility through the public
