@@ -1,139 +1,302 @@
-# Python Pironman
+# python-pironman — Python SDK for SunFounder Pironman
 
-[![PyPI](https://img.shields.io/pypi/v/python-pironman)](https://pypi.org/project/python-pironman/)
+**Build local-first applications for your Pironman hardware.**
+
+An independent, asynchronous and typed Python SDK for
+monitoring and controlling SunFounder Pironman hardware
+through its local REST API.
+
+Designed for Home Assistant integrations, Raspberry Pi
+monitoring, IoT applications and custom automation tools.
+
+[![PyPI](https://img.shields.io/pypi/v/python-pironman?logo=pypi&logoColor=white)](https://pypi.org/project/python-pironman/)
 [![Python](https://img.shields.io/pypi/pyversions/python-pironman)](https://pypi.org/project/python-pironman/)
 [![Tests](https://github.com/ChristophKomenda/python-pironman/actions/workflows/tests.yml/badge.svg)](https://github.com/ChristophKomenda/python-pironman/actions/workflows/tests.yml)
 [![License](https://img.shields.io/github/license/ChristophKomenda/python-pironman)](LICENSE)
 [![GitHub Release](https://img.shields.io/github/v/release/ChristophKomenda/python-pironman)](https://github.com/ChristophKomenda/python-pironman/releases)
 
-An independent asynchronous Python library for the local
-SunFounder Pironman hardware REST API.
+**Async-first · Local REST API · Typed metadata ·
+Framework-independent · Open source**
 
-Designed for Home Assistant integrations, local monitoring
-and independent Python applications.
+```bash
+python -m pip install python-pironman
+```
 
-## Features
+[Quick start](#quick-start) ·
+[Features](#features) ·
+[Compatibility](#hardware-compatibility) ·
+[Documentation](#documentation) ·
+[PyPI](https://pypi.org/project/python-pironman/) ·
+[Releases](https://github.com/ChristophKomenda/python-pironman/releases)
 
-- Asynchronous HTTP communication using aiohttp.
-- Local REST API access without cloud dependencies.
-- Typed device identity and capability metadata.
-- Automatic Pironman model detection.
-- Optional vendor-provided persistent device identity.
-- Structured API, connection and timeout exceptions.
-- IPv4 and IPv6 support.
-- Externally managed HTTP sessions.
-- Hardware monitoring and explicit device controls.
-- No Home Assistant dependency.
-
-## Installation
-
-Requires Python 3.12 or newer.
-
-Install from PyPI, preferably in a virtual environment:
-
-    python -m pip install python-pironman
-
-Install a specific version:
-
-    python -m pip install python-pironman==0.2.0
-
-- [PyPI package](https://pypi.org/project/python-pironman/)
-- [Initial release v0.1.0](https://github.com/ChristophKomenda/python-pironman/releases/tag/v0.1.0)
+> [!TIP]
+> Looking for a ready-to-use Home Assistant integration?
+> Install [Pironman 5 through HACS](https://github.com/ChristophKomenda/pironman5-homeassistant-container).
+> This SDK provides the underlying Python API client.
 
 ## Quick start
 
-Create a Python script using the following example:
+### 1. Install
 
-    import asyncio
-    import aiohttp
+Requires Python 3.12 or newer.
 
-    from pironman import PironmanClient
+Install the package in a virtual environment:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install python-pironman
+```
+
+For reproducible deployments, pin a specific version:
+
+```bash
+python -m pip install python-pironman==0.3.0
+```
+
+### 2. Connect
+
+Make sure your Raspberry Pi is running the SunFounder
+Pironman software and its REST API is reachable.
+
+The default API port is `34001`.
+
+### 3. Read your first device data
+
+```python
+import asyncio
+
+import aiohttp
+
+from pironman import PironmanClient
 
 
-    async def main():
-        async with aiohttp.ClientSession() as session:
-            client = PironmanClient("192.0.2.10", session)
+async def main():
+    async with aiohttp.ClientSession() as session:
+        client = PironmanClient("192.0.2.10", session)
 
-            info = await client.async_get_device_metadata()
-            measurements = await client.async_get_data()
+        info = await client.async_get_device_metadata()
+        measurements = await client.async_get_data()
 
-            print(info.name)
-            print(info.model)
-            print(info.version)
-            print(measurements)
+        print(info.name)
+        print(info.model)
+        print(info.version)
+        print(measurements)
 
 
-    asyncio.run(main())
+asyncio.run(main())
+```
 
-Replace the example address with the actual Pironman host.
+Replace `192.0.2.10` with the actual address
+of your Pironman device.
 
-The default REST API port is 34001.
+This example is read-only and does not change
+hardware settings.
 
 The caller owns the aiohttp ClientSession.
-The library never closes externally managed sessions.
+The SDK never closes an externally managed session.
 
-## Supported REST endpoints
+## What can you build?
 
-| Method | Endpoint |
+| Use case | What the SDK provides |
 | --- | --- |
-| GET | /api/v1.0/get-device-info |
-| GET | /api/v1.0/get-data |
-| GET | /api/v1.0/get-config |
-| GET | /api/v1.0/get-ips |
+| Home Assistant integrations | Reusable asynchronous API client |
+| Raspberry Pi monitoring | Access to hardware and system measurements |
+| Infrastructure monitoring | Local and remote LAN device monitoring |
+| IoT applications | Framework-independent hardware communication |
+| Automation tools | Explicit fan, RGB and OLED controls |
+| Hardware API testing | Structured access to supported REST endpoints |
+| Device management | Typed device metadata and identity candidates |
 
-The network endpoint may not be available on older
-firmware versions.
+The SDK provides communication primitives.
+Dashboards, discovery workflows, alerting and application
+logic are implemented by the consuming application.
 
-GET methods do not modify hardware settings.
-Explicit write methods are documented separately.
+## Features
 
-## Hardware controls
+| Feature | Benefit |
+| --- | --- |
+| Async HTTP | Non-blocking communication using aiohttp |
+| Local REST API | No external account or cloud dependency |
+| Typed metadata | Structured device and capability information |
+| Model detection | Recognition of Pironman 5 family models |
+| Device identity | Optional vendor UID and Ethernet identity candidate |
+| Capability checks | Distinguish supported, unsupported and unknown peripherals |
+| Structured exceptions | Handle API, connection and timeout failures |
+| IPv4 and IPv6 | Flexible local network deployments |
+| External HTTP sessions | Integrate with existing application lifecycles |
+| Explicit hardware controls | Manage supported fan, RGB and OLED settings |
+| Framework independence | No Home Assistant dependency |
 
-Version 0.2.0 introduces explicit asynchronous write methods
-for fan, RGB and OLED controls.
+## Architecture
 
-Examples of supported methods:
+The SDK separates hardware API communication
+from application-specific behavior.
 
-    await client.async_set_rgb_brightness(50)
-    await client.async_set_oled_enabled(True)
-    await client.async_set_fan_mode(3)
+```text
+Application / Home Assistant / Monitoring Tool
+                     |
+                     v
+              python-pironman
+                     |
+              Local REST API
+                     |
+                     v
+          SunFounder Pironman Software
+                     |
+                     v
+              Pironman Hardware
+```
 
-These examples change hardware settings.
+Applications remain responsible for their own
+state management, polling schedules, retry policies,
+device registry and user-facing behavior.
 
-Always verify device capabilities before performing writes.
+This separation allows multiple applications to
+reuse the same API client without duplicating
+hardware communication logic.
 
-See [Write API](docs/write-api.md).
+## Hardware compatibility
 
-## Device identity and capabilities
-
-Typed device metadata is available through
-async_get_device_metadata.
-
-Recognized model identifiers include:
+Recognized Pironman family models:
 
 | Model | Recognition | Physical validation |
 | --- | --- | --- |
-| Pironman 5 | Supported | Not yet tested |
-| Pironman 5 Mini | Supported | Not yet tested |
+| Pironman 5 | Supported | Pending |
+| Pironman 5 Mini | Supported | Pending |
 | Pironman 5 Max | Supported | Passed |
-| Pironman 5 Pro Max | Supported | Not yet tested |
+| Pironman 5 Pro Max | Supported | Pending |
 
-Model recognition does not establish hardware compatibility.
+> [!IMPORTANT]
+> Model recognition does not establish full hardware
+> compatibility. Available data and controls depend on
+> the hardware and installed vendor software.
 
-Capability checks distinguish supported, unsupported
-and unknown peripherals.
+Independent hardware validation and reproducible
+test reports are welcome.
 
-Examples of vendor capability names include oled,
-ws2812 and storage.
+See [Hardware validation](docs/hardware-validation.md).
 
-Persistent device UID support is optional.
+## Supported REST endpoints
+
+### Read API
+
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| GET | `/api/v1.0/get-device-info` | Device metadata |
+| GET | `/api/v1.0/get-data` | Hardware measurements |
+| GET | `/api/v1.0/get-config` | Device configuration |
+| GET | `/api/v1.0/get-ips` | Network metadata |
+
+The network endpoint may not be available on older
+vendor software versions.
+
+GET methods do not modify hardware settings.
+
+### Write API
+
+Version 0.2.0 introduced explicit asynchronous
+hardware control methods.
+
+Supported control categories include:
+
+- GPIO fan mode and LED mode.
+- RGB power, color, brightness, style and speed.
+- OLED power, rotation, pages and sleep timeout.
+
+Example calls:
+
+```python
+await client.async_set_rgb_brightness(50)
+await client.async_set_oled_enabled(True)
+await client.async_set_fan_mode(3)
+```
+
+> [!WARNING]
+> These examples change hardware settings.
+> Always verify device capabilities before performing writes.
+
+Typed write methods validate their arguments.
+Applications remain responsible for determining
+whether a particular device supports each operation.
+
+Writes are never performed automatically during
+setup or discovery.
+
+A write timeout does not guarantee that the operation
+was unsuccessful. Automatic write retries are not performed.
+
+See the complete [Write API documentation](docs/write-api.md).
+
+## Device identity and capabilities
+
+### Device metadata
+
+Typed device metadata is available through:
+
+```python
+info = await client.async_get_device_metadata()
+```
+
+The SDK separates model recognition from
+physical device identity.
+
+### Capability-aware applications
+
+Capability checks distinguish three states:
+
+| State | Meaning |
+| --- | --- |
+| `True` | Explicitly supported |
+| `False` | Absent from valid peripheral metadata |
+| `None` | Capability information unavailable or malformed |
+
+Unknown capabilities must not automatically
+enable hardware controls.
+
+Examples of vendor capability names include
+`oled`, `ws2812` and `storage`.
+
+### API-based device identity
+
+The client can retrieve an Ethernet MAC identity
+candidate using the existing Pironman REST API:
+
+```python
+identity = await client.async_get_device_identity()
+```
+
+The implementation uses `mac_eth0` from `get-ips`.
+
+Invalid, multicast and locally administered MAC
+addresses are rejected. Missing identity information
+returns `None`.
+
+This is a configured Ethernet MAC, not a guaranteed
+permanent or cryptographically authenticated
+hardware identifier.
+
+Consumers should persist their selected identity
+and handle identity changes explicitly.
+
+No ARP lookup, SSH connection or vendor software
+modification is required.
+
+The optional vendor-provided `device_uid` is accepted
+when available. Its uniqueness and persistence are
+not independently verified by the SDK.
 
 Model identifiers are never used as physical device IDs.
 No synthetic persistent hardware identifiers are generated.
 
-See [Device identity](docs/device-identity.md).
+See [Device identity and capabilities](docs/device-identity.md).
 
-## Hardware validation
+## Quality and hardware validation
+
+The SDK combines automated testing with
+physical hardware validation.
+
+### Physical device validation
 
 Version 0.1.0 was validated on two separate physical
 Pironman 5 Max devices running API version 1.3.21.
@@ -151,18 +314,32 @@ Pironman 5 Max devices running API version 1.3.21.
 The published PyPI package was installed in a clean
 Python environment and tested against both devices.
 
-See [Hardware validation](docs/hardware-validation.md).
+### Version 0.2.0 validation
 
-## Quality and testing
+| Validation | Result |
+| --- | --- |
+| Implemented REST endpoints exercised | 15 |
+| Physical Pironman 5 Max devices | 2 |
+| Automated tests | 126 passed |
+| Statement coverage | 100% |
+| Changed settings successfully restored | 20 |
+| Fan mode validation | Same-value writes |
 
-The initial release includes:
+These results describe the documented release-specific
+validation, not a guarantee of current or universal coverage.
 
-- 85 automated tests.
-- 100 percent statement coverage.
+See [Hardware validation](docs/hardware-validation.md)
+and [GitHub Actions](https://github.com/ChristophKomenda/python-pironman/actions)
+for available validation evidence.
+
+### Development quality
+
+The project uses:
+
 - Python 3.12, 3.13 and 3.14 CI testing.
 - Strict mypy type checking.
 - Ruff linting and formatting.
-- Real local HTTP integration tests.
+- Automated asynchronous HTTP tests.
 - Wheel and source distribution validation.
 - Clean package installation testing.
 - Automated PyPI Trusted Publishing.
@@ -170,97 +347,180 @@ The initial release includes:
 Statement coverage does not guarantee complete
 branch coverage or absence of defects.
 
+### Development status
+
+The SDK is currently classified as pre-alpha
+in its Python package metadata.
+
+Physical validation is strongest for Pironman 5 Max.
+Additional hardware models and long-term reliability
+require further validation.
+
+Consumers should pin dependency versions and review
+release notes before upgrading.
+
+## Documentation
+
+| Resource | Purpose |
+| --- | --- |
+| [Architecture](docs/architecture.md) | Understand the SDK design |
+| [Device identity](docs/device-identity.md) | Identity and capability handling |
+| [Write API](docs/write-api.md) | Hardware control methods |
+| [Hardware validation](docs/hardware-validation.md) | Physical test results |
+| [Release process](docs/releasing.md) | Packaging and publication |
+| [Contributing](CONTRIBUTING.md) | Development and contributions |
+| [Security policy](SECURITY.md) | Responsible vulnerability reporting |
+| [Release history](https://github.com/ChristophKomenda/python-pironman/releases) | Version-specific changes |
+
+## Ecosystem
+
+The SDK is designed as a reusable component
+for the wider Pironman software ecosystem.
+
+| Project | Role |
+| --- | --- |
+| [Pironman Home Assistant integration](https://github.com/ChristophKomenda/pironman5-homeassistant-container) | Native Home Assistant entities and automation |
+| [python-pironman](https://pypi.org/project/python-pironman/) | Independent asynchronous Python SDK |
+| [SunFounder Pironman software](https://github.com/sunfounder/pironman5) | Vendor hardware service |
+
+Related upstream work:
+
+- [Upstream device identity proposal](https://github.com/sunfounder/pironman5/pull/130)
+
+The long-term goal is to support a potential
+official Home Assistant Core integration through
+this standalone library.
+
+Core acceptance is not guaranteed.
+
+Vendor developers, integration maintainers and
+hardware testers are welcome to contribute to
+API compatibility, reliability and documentation.
+
+## Frequently asked questions
+
+### Do I need Home Assistant?
+
+No. python-pironman is a standalone Python library
+without a Home Assistant dependency.
+
+### Can I monitor a remote Raspberry Pi?
+
+Yes. The Pironman REST API must be reachable
+from the machine running the Python application.
+
+### Does the SDK replace the SunFounder software?
+
+No. The SDK consumes the REST API provided by
+the existing vendor hardware service.
+
+### Does the SDK require MQTT?
+
+No. It communicates directly with the local REST API.
+
+### Can I control Pironman fans, RGB and OLED?
+
+Yes, where supported by the hardware and vendor API.
+Use explicit write methods and verify capabilities
+before sending commands.
+
+### Can hardware manufacturers reuse this SDK?
+
+Yes. The MIT-licensed library is intended to be
+reusable by independent developers, integrators
+and hardware vendors, subject to its license.
+
+### Is this an official SunFounder SDK?
+
+No. This is an independently maintained
+open-source project.
+
+### Is the REST API safe to expose publicly?
+
+The vendor API is intended for trusted local networks.
+Do not expose it directly to the public internet.
+
+See the [Security policy](SECURITY.md).
+
 ## Development
 
 Clone the repository:
 
-    git clone https://github.com/ChristophKomenda/python-pironman.git
-    cd python-pironman
+```bash
+git clone https://github.com/ChristophKomenda/python-pironman.git
+cd python-pironman
+```
 
 Create a development environment:
 
-    python -m venv .venv
-    source .venv/bin/activate
-    python -m pip install -e ".[test]"
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -e ".[test]"
+```
 
 Run the test suite:
 
-    pytest --cov=pironman --cov-report=term-missing
+```bash
+pytest --cov=pironman --cov-report=term-missing
+```
 
-Read hardware data:
+Read hardware measurements:
 
-    python examples/read_device.py 192.0.2.10
+```bash
+python examples/read_device.py 192.0.2.10
+```
 
 Read typed hardware metadata:
 
-    python examples/read_metadata.py 192.0.2.10
+```bash
+python examples/read_metadata.py 192.0.2.10
+```
 
-## Documentation
+Replace the example address with your actual device.
 
-- [Architecture](docs/architecture.md)
-- [Device identity](docs/device-identity.md)
-- [Hardware validation](docs/hardware-validation.md)
-- [Release process](docs/releasing.md)
-- [Contributing](CONTRIBUTING.md)
-- [Security policy](SECURITY.md)
+## Contributing
 
-## Ecosystem
+Help improve the Pironman ecosystem.
 
-- [Pironman Home Assistant HACS integration](https://github.com/ChristophKomenda/pironman5-homeassistant-container)
-- [SunFounder Pironman software](https://github.com/sunfounder/pironman5)
-- [Upstream device identity proposal](https://github.com/sunfounder/pironman5/pull/130)
+- Report reproducible API issues.
+- Share hardware compatibility results.
+- Improve tests and documentation.
+- Suggest new API capabilities.
+- Contribute fixes and improvements.
 
-The long-term goal is to support an official Home Assistant
-Core integration through this standalone library.
+[Open an issue](https://github.com/ChristophKomenda/python-pironman/issues) ·
+[Contributing guidelines](CONTRIBUTING.md)
 
-This is an independently maintained project.
-It is not an official SunFounder or Home Assistant product.
+Please redact IP addresses, MAC addresses, credentials
+and other sensitive information before sharing logs.
 
 ## License
 
-MIT
+Licensed under the [MIT License](LICENSE).
 
-### Version 0.2.0 validation
+This project is independently maintained and is not
+an official SunFounder or Home Assistant product.
 
-- All 15 implemented REST endpoints exercised on two
-  physical Pironman 5 Max devices.
-- 126 passing automated tests.
-- 100 percent statement coverage.
-- 20 changed settings successfully restored.
-- Fan mode validated using same-value writes.
+## Maintainer
+
+Developed and maintained by
+[Christoph Komenda](https://github.com/ChristophKomenda).
+
+Built for developers and the local-first
+Raspberry Pi and Pironman community.
 
 <!-- github-sponsors:begin -->
 
 ## Support open-source development
 
+If python-pironman helps you build your application,
+consider starring the repository, sharing hardware
+feedback or supporting continued development.
+
 [![Sponsor on GitHub](https://img.shields.io/badge/Sponsor-GitHub-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/ChristophKomenda)
 
-If you find this project useful, consider supporting its continued development, testing, documentation and maintenance.
-
-[Become a GitHub Sponsor](https://github.com/sponsors/ChristophKomenda)
-
-Sponsorship is voluntary and helps support sustainable,
-local-first open-source development.
+Sponsorship is voluntary and supports continued
+testing, documentation and maintenance.
 
 <!-- github-sponsors:end -->
-
-### Device identity
-
-The client can retrieve an Ethernet MAC identity candidate
-using the existing Pironman REST API:
-
-```python
-identity = await client.async_get_device_identity()
-```
-
-The implementation uses `mac_eth0` from `get-ips`.
-
-Invalid, multicast and locally administered MAC addresses
-are rejected. Missing identity information returns `None`.
-
-This is the configured Ethernet MAC, not a guaranteed
-permanent hardware identifier. Consumers should persist
-their selected identity and handle identity changes explicitly.
-
-No ARP lookup, SSH connection or vendor software modification
-is required.
