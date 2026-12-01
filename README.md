@@ -51,7 +51,7 @@ python -m pip install python-pironman
 For reproducible deployments, pin a specific version:
 
 ```bash
-python -m pip install python-pironman==0.3.1
+python -m pip install python-pironman==0.4.0
 ```
 
 ### 2. Connect
@@ -332,6 +332,40 @@ See [Hardware validation](docs/hardware-validation.md)
 and [GitHub Actions](https://github.com/ChristophKomenda/python-pironman/actions)
 for available validation evidence.
 
+### Version 0.4.0 — API Conformance & Developer Toolkit
+
+The standalone SDK now includes an independently
+maintained API compatibility and regression testing toolkit.
+
+| Quality validation | Result |
+| --- | --- |
+| SDK regression tests | 200/200 |
+| Conformance tool tests | 134/134 |
+| Total automated tests | 334 |
+| SDK statement coverage | 100.00% |
+| Reporting, comparison and CLI coverage | 97.07% |
+| Failed tests | 0 |
+| Skipped tests | 0 |
+| Previous physical CLI validation | 26/26 |
+
+The toolkit includes:
+
+- Read-only live API conformance testing.
+- Standard and strict compatibility profiles.
+- Device identity and capability validation.
+- Vendor software compatibility records.
+- Automated regression and improvement detection.
+- JSON reporting and Markdown compatibility matrices.
+- Installable command-line tools.
+- Python subprocess coverage.
+
+The SDK retains its existing public API and runtime
+dependencies. Conformance dependencies are optional.
+
+Coverage figures refer to the measured modules.
+They do not guarantee complete branch coverage,
+universal compatibility or absence of defects.
+
 ### Version 0.3.1 — Quality & Reliability
 
 This release strengthens the public SDK contracts
@@ -404,22 +438,48 @@ release notes before upgrading.
 
 ## Live API conformance testing
 
-Validate a real Pironman REST API against the public SDK
-contracts using an opt-in, read-only hardware test suite.
+**Validate the real Pironman REST API before shipping
+new vendor software or integration releases.**
 
-Designed for vendor developers, integration maintainers
-and hardware testers.
+Designed for hardware vendors, Home Assistant developers,
+QA engineers and SDK consumers.
 
-- Standard and strict compatibility profiles.
-- Device metadata and model recognition.
-- Measurement and configuration contracts.
-- Ethernet identity and capability validation.
-- Repeated and concurrent read operations.
-- JUnit XML and reduced JSON reports.
+Install the optional developer toolkit:
 
-No hardware settings are modified.
+```bash
+python -m pip install "python-pironman[conformance]==0.4.0"
+```
 
-See the [Live API Conformance Suite](conformance/README.md).
+Validate a physical device:
+
+```bash
+pironman-conformance \
+    --host 192.0.2.10 \
+    --model max \
+    --strict \
+    --output device-report.json
+```
+
+Replace the example address with an authorized device.
+
+| Command | Purpose |
+| --- | --- |
+| `pironman-conformance` | Live read-only API validation |
+| `pironman-report` | Convert JUnit XML into reduced JSON |
+| `pironman-compatibility` | Compare records and detect regressions |
+
+No hardware settings are modified by the conformance suite.
+An explicit hardware target is required.
+
+The toolkit supports automated compatibility validation
+across vendor software versions using matching test profiles.
+
+- [Conformance documentation](conformance/README.md)
+- [Vendor Compatibility Matrix](conformance/COMPATIBILITY.md)
+
+This is an independently maintained tool, not an
+official SunFounder certification.
+
 
 ## Documentation
 

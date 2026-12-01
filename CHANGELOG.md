@@ -1,5 +1,73 @@
 # Changelog
 
+## v0.4.0 — API Conformance & Developer Toolkit
+
+
+**Build, validate and compare Pironman API integrations.**
+
+Version 0.4.0 introduces an independently maintained,
+installable quality assurance toolkit for the Pironman
+REST API.
+
+### What's new
+
+- Read-only live API conformance suite (#14).
+- Automated conformance tool regression testing (#15).
+- Vendor compatibility matrix and regression detection (#16).
+- Installable CLI and optional dependencies (#17).
+- Subprocess coverage and release quality gates (#18).
+
+### Quality assurance
+
+| Quality validation | Result |
+| --- | --- |
+| SDK regression tests | 200/200 |
+| Conformance tool tests | 134/134 |
+| Total automated tests | 334 |
+| SDK statement coverage | 100.00% |
+| Reporting, comparison and CLI coverage | 97.07% |
+| Failed tests | 0 |
+| Skipped tests | 0 |
+| Previous physical CLI validation | 26/26 |
+
+### Installation
+
+```bash
+python -m pip install "python-pironman[conformance]==0.4.0"
+```
+
+### Hardware validation
+
+```bash
+pironman-conformance \
+    --host 192.0.2.10 \
+    --model max \
+    --strict \
+    --output device-report.json
+```
+
+Use an authorized device address.
+
+### Compatibility
+
+- Existing SDK public API preserved.
+- Python 3.12 or newer.
+- No new mandatory runtime dependencies.
+- Optional conformance dependencies.
+- No hardware configuration changes by live tests.
+
+### Resources
+
+- [PyPI package](https://pypi.org/project/python-pironman/0.4.0/)
+- [Conformance documentation](https://github.com/ChristophKomenda/python-pironman/tree/main/conformance)
+- [Compatibility guide](https://github.com/ChristophKomenda/python-pironman/blob/main/conformance/COMPATIBILITY.md)
+- [Home Assistant integration](https://github.com/ChristophKomenda/pironman5-homeassistant-container)
+- [Support development](https://github.com/sponsors/ChristophKomenda)
+
+This independently maintained MIT-licensed toolkit
+is not an official SunFounder or Home Assistant product.
+
+
 ## v0.3.1 — Quality & Reliability
 
 Released 2026-12-01.
