@@ -1,0 +1,69 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+WHEEL=$(realpath "$1")
+WORK=$(mktemp -d)
+trap 'rm -rf "$WORK"' EXIT
+
+python -m venv "$WORK/venv"
+
+PY="$WORK/venv/bin/python"
+BIN="$WORK/venv/bin"
+
+"$PY" -m pip install "$WHEEL"
+
+(
+    cd "$WORK"
+
+    "$PY" - <<'PY'
+import importlib.util
+from importlib.metadata import version
+
+from pironman import PironmanClient, PironmanDeviceInfo
+
+assert importlib.util.find_spec("pytest") is None
+
+print("Installed SDK:", version("python-pironman"))
+print("PASS: No mandatory pytest dependency")
+PY
+
+    "$BIN/pironman-conformance" --help
+    "$BIN/pironman-report" --help
+    "$BIN/pironman-compatibility" --help
+)
+
+"$PY" -m pip install "$WHEEL[conformance]"
+
+(
+    cd "$WORK"
+
+    "$BIN/pironman-conformance" --version
+
+    "$PY" - <<'PY'
+import importlib.util
+from pathlib import Path
+
+import conformance
+
+package = Path(conformance.__file__).parent
+
+assert importlib.util.find_spec("pytest") is not None
+assert importlib.util.find_spec("pytest_asyncio") is not None
+
+for name in (
+    "cli.py",
+    "conftest.py",
+    "test_live_api.py",
+    "report.py",
+    "compatibility.py",
+):
+    assert (package / name).is_file()
+
+print("PASS: Complete installed conformance toolkit")
+PY
+
+    "$PY" -m pip check
+)
+
+echo "=== WHEEL SMOKE TEST PASSED ==="
