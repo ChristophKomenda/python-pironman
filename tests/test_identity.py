@@ -123,6 +123,4 @@ async def test_identity_api():
                 },
             )
 
-            assert await client.async_get_device_identity() == (
-                "2c:cf:67:00:00:10"
-            )
+            assert await client.async_get_device_identity() == ("2c:cf:67:00:00:10")

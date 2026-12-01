@@ -3,9 +3,7 @@
 import re
 from collections.abc import Mapping
 
-_MAC_PATTERN = re.compile(
-    r"(?:[0-9a-f]{2}:){5}[0-9a-f]{2}"
-)
+_MAC_PATTERN = re.compile(r"(?:[0-9a-f]{2}:){5}[0-9a-f]{2}")
 
 
 def normalize_mac(value: object) -> str | None:
