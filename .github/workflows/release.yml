@@ -46,6 +46,10 @@ jobs:
         run: |
           pytest --cov=pironman --cov-fail-under=100
 
+      - name: Conformance tool regression tests
+        run: |
+          python -m pytest tool_tests/ -v
+
       - name: Build distribution
         run: python -m build
 

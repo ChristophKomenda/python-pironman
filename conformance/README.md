@@ -154,6 +154,42 @@ These results establish SDK-level API compatibility
 for the tested devices and software configuration.
 They do not constitute universal hardware certification.
 
+## Testing the conformance tool
+
+The conformance infrastructure has a separate automated
+regression suite. No physical hardware is required.
+
+```bash
+python -m pytest tool_tests/ -v
+```
+
+The automated tool tests cover:
+
+- Valid, failed, skipped and incomplete test reports.
+- Rejection of malformed or inconsistent JUnit reports.
+- Standard and strict compatibility profiles.
+- Optional API endpoints and unexpected server errors.
+- Invalid metadata and unstable Ethernet identities.
+- Read-only request verification against a local test server.
+- Omission of raw failure messages and captured output
+  from reduced JSON reports.
+
+Report command exit codes:
+
+| Code | Meaning |
+| --- | --- |
+| 0 | Passed or passed with skips |
+| 1 | Failed hardware validation |
+| 2 | No tests successfully executed |
+| 3 | Invalid or unreadable input report |
+
+Only share reduced reports generated from this suite's
+trusted test names. Arbitrary external JUnit test names
+may themselves contain sensitive information.
+
+These tests run in GitHub CI and release validation.
+They are separate from SDK statement coverage.
+
 ## Limitations
 
 This suite tests compatibility through the public
