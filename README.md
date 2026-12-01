@@ -51,7 +51,7 @@ python -m pip install python-pironman
 For reproducible deployments, pin a specific version:
 
 ```bash
-python -m pip install python-pironman==0.3.0
+python -m pip install python-pironman==0.3.1
 ```
 
 ### 2. Connect
@@ -331,6 +331,49 @@ validation, not a guarantee of current or universal coverage.
 See [Hardware validation](docs/hardware-validation.md)
 and [GitHub Actions](https://github.com/ChristophKomenda/python-pironman/actions)
 for available validation evidence.
+
+### Version 0.3.1 — Quality & Reliability
+
+This release strengthens the public SDK contracts
+without changing runtime behavior or dependencies.
+
+| Validation | Result |
+| --- | --- |
+| Automated tests | 200 passed |
+| Statement coverage | 100% |
+| Failed tests | 0 |
+| Skipped tests | 0 |
+| Runtime changes | None |
+| New runtime dependencies | None |
+
+Regression coverage includes:
+
+- Legacy and future vendor API payload compatibility.
+- Preservation of zero, false, null and missing values.
+- Concurrent requests and multi-device isolation.
+- Recovery after API failures, cancellation and timeouts.
+- Externally managed HTTP session preservation.
+- No automatic retries of ambiguous hardware writes.
+- Rejection of unexpected write redirects.
+- Ethernet identity changes, loss and recovery.
+- Explicit versus unknown hardware capabilities.
+- Immutable device metadata snapshots.
+
+These contracts are exercised against simulated local
+HTTP servers, without modifying physical hardware.
+
+The additional tests incorporate lessons from production
+Home Assistant deployments and preparation for a potential
+Home Assistant Core integration.
+
+Related pull requests:
+
+- [API contract and backward compatibility](https://github.com/ChristophKomenda/python-pironman/pull/10)
+- [Async reliability and recovery](https://github.com/ChristophKomenda/python-pironman/pull/11)
+- [Identity and capability safety](https://github.com/ChristophKomenda/python-pironman/pull/12)
+
+These results do not guarantee complete branch coverage,
+universal hardware compatibility or absence of defects.
 
 ### Development quality
 

@@ -1,3 +1,35 @@
+# Changelog
+
+## v0.3.1 — Quality & Reliability
+
+Released 2026-12-01.
+
+### Quality assurance
+
+- Expand API contract and backward compatibility tests (#10).
+- Add async lifecycle and failure recovery tests (#11).
+- Harden identity and capability contracts (#12).
+- Validate concurrent multi-device communication.
+- Verify cancellation and timeout recovery.
+- Verify write safety and redirect rejection.
+- Verify identity changes and capability isolation.
+- Complete 200 automated tests with 100% statement coverage.
+
+### Documentation
+
+- Improve developer onboarding and SDK positioning.
+- Document architecture and practical use cases.
+- Expand hardware compatibility and validation guidance.
+- Publish updated quality and reliability evidence.
+
+### Compatibility
+
+- No runtime behavior changes.
+- No new runtime dependencies.
+- Existing public API preserved.
+- Python 3.12 or newer remains required.
+
+
 # Device identity update
 
 ## v0.3.0
@@ -8,7 +40,6 @@
 - Never fall back automatically to virtual or WLAN interfaces.
 - Document configured MAC stability limitations.
 
-# Changelog
 
 ## 0.2.0
 
