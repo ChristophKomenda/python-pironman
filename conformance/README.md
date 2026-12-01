@@ -53,7 +53,7 @@ For source development:
 python -m pip install -e ".[conformance]"
 ```
 
-Starting with the planned v0.4.0 release:
+Install the published v0.4.0 toolkit:
 
 ```bash
 python -m pip install "python-pironman[conformance]"
