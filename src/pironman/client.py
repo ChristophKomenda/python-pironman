@@ -13,6 +13,7 @@ from .exceptions import (
     PironmanResponseError,
     PironmanTimeoutError,
 )
+from .identity import extract_device_identity
 
 
 class PironmanClient:
@@ -113,6 +114,10 @@ class PironmanClient:
     async def async_get_ips(self) -> object:
         """Return optional network interface information."""
         return await self._async_get("get-ips")
+
+    async def async_get_device_identity(self) -> str | None:
+        """Return the Ethernet MAC identity candidate from the API."""
+        return extract_device_identity(await self.async_get_ips())
 
     async def async_get_device_metadata(self) -> PironmanDeviceInfo:
         """Return typed device identity and capability metadata."""
