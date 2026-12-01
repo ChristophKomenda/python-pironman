@@ -190,6 +190,19 @@ may themselves contain sensitive information.
 These tests run in GitHub CI and release validation.
 They are separate from SDK statement coverage.
 
+## Vendor compatibility and regression detection
+
+Compare live API conformance reports across vendor
+software versions using the offline compatibility toolkit.
+
+- Explicit hardware and software metadata.
+- Individual API contract regression detection.
+- Comparison safety across matching test profiles.
+- Machine-readable JSON comparisons.
+- Markdown compatibility matrices.
+
+See the [Vendor Compatibility Matrix guide](COMPATIBILITY.md).
+
 ## Limitations
 
 This suite tests compatibility through the public
