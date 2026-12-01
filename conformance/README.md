@@ -42,6 +42,67 @@ source .venv/bin/activate
 python -m pip install -e ".[test]"
 ```
 
+## Installable CLI
+
+The conformance toolkit can be installed using the
+optional conformance dependency group.
+
+For source development:
+
+```bash
+python -m pip install -e ".[conformance]"
+```
+
+Starting with the planned v0.4.0 release:
+
+```bash
+python -m pip install "python-pironman[conformance]"
+```
+
+Validate a physical device:
+
+```bash
+pironman-conformance \
+    --host 192.0.2.10 \
+    --model max \
+    --strict \
+    --output device-report.json
+```
+
+Convert existing JUnit reports:
+
+```bash
+pironman-report results.xml --output report.json
+```
+
+Compare vendor compatibility records:
+
+```bash
+pironman-compatibility compare baseline.json candidate.json \
+    --output comparison.json
+```
+
+The live command requires an explicit hardware target.
+It performs read-only requests and uses the same
+13 conformance tests as the repository-based workflow.
+
+The output includes the SDK version, selected profile
+and expected model. Existing report files are preserved.
+
+Exit codes:
+
+| Code | Meaning |
+| --- | --- |
+| 0 | Passed or passed with optional skips |
+| 1 | Failed conformance validation |
+| 2 | Invalid arguments or no successful tests |
+| 3 | Execution or reporting error |
+
+No raw API payloads are exported by the live command.
+
+The optional conformance dependencies are not installed
+for normal SDK consumers.
+
 ## Quick start
 
 Run against a real Pironman device:

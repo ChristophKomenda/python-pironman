@@ -23,7 +23,17 @@ classifiers = [
     "Typing :: Typed"
 ]
 
+[project.scripts]
+pironman-conformance = "conformance.cli:main"
+pironman-report = "conformance.report:main"
+pironman-compatibility = "conformance.compatibility:main"
+
 [project.optional-dependencies]
+conformance = [
+    "pytest>=8.4,<10",
+    "pytest-asyncio>=1.0,<2"
+]
+
 test = [
     "pytest",
     "pytest-asyncio",
@@ -39,7 +49,7 @@ Repository = "https://github.com/ChristophKomenda/python-pironman"
 Issues = "https://github.com/ChristophKomenda/python-pironman/issues"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/pironman"]
+packages = ["src/pironman", "conformance"]
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
