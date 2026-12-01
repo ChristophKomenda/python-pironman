@@ -5,9 +5,16 @@
 An independent, asynchronous Python SDK and API
 conformance toolkit for SunFounder Pironman hardware.
 
-Monitor Raspberry Pi devices, build local-first
-integrations and detect API regressions before
-shipping new software.
+Read Raspberry Pi hardware measurements, build local-first integrations
+and validate Pironman REST APIs before shipping new software.
+
+**One Python package. Two complementary workflows:**
+
+- **SDK:** Build applications that monitor and control supported Pironman hardware.
+- **Conformance toolkit:** Test API compatibility and compare vendor software releases.
+
+The toolkit is optional. Applications using only the SDK do not need
+the additional testing dependencies.
 
 [![PyPI](https://img.shields.io/pypi/v/python-pironman?logo=pypi&logoColor=white)](https://pypi.org/project/python-pironman/)
 [![Python](https://img.shields.io/pypi/pyversions/python-pironman)](https://pypi.org/project/python-pironman/)
@@ -29,16 +36,43 @@ Regression detection · MIT licensed**
 [PyPI](https://pypi.org/project/python-pironman/) ·
 [Releases](https://github.com/ChristophKomenda/python-pironman/releases)
 
+## Get started
+
+Requires Python 3.12 or newer.
+Use an activated virtual environment.
+
+**Build an application:**
+
+```bash
+python -m pip install python-pironman
+```
+
+**Validate a hardware API:**
+
+```bash
+python -m pip install "python-pironman[conformance]"
+```
+
+Already using Home Assistant? Install the
+[Pironman integration](https://github.com/ChristophKomenda/pironman5-homeassistant-container)
+through HACS instead. Home Assistant manages its SDK dependency.
+
+The package is currently classified as pre-alpha.
+Pin versions for reproducible deployments.
+
+For the first connection, your Pironman software
+must already be running and its API must be reachable.
+
 ## Choose your path
 
-| I want to... | Start here |
+| Your goal | Recommended starting point |
 | --- | --- |
-| Build a Python integration | [SDK quick start](#quick-start) |
-| Monitor Raspberry Pi hardware | [Features](#features) |
-| Validate a Pironman REST API | [Conformance quick start](#validate-your-api) |
-| Compare vendor software releases | [Compatibility toolkit](conformance/COMPATIBILITY.md) |
-| Connect Pironman to Home Assistant | [HACS integration](https://github.com/ChristophKomenda/pironman5-homeassistant-container) |
-| Contribute hardware compatibility results | [Contributing](#contributing) |
+| Build a Python application or integration | [Read your first device data](#quick-start) |
+| Validate an API or vendor software release | [Run the conformance toolkit](#validate-your-api) |
+| Monitor Pironman in Home Assistant | [Install the HACS integration](https://github.com/ChristophKomenda/pironman5-homeassistant-container) |
+| Explore hardware controls | [Read and write API documentation](#supported-rest-endpoints) |
+| Test a new hardware model | [Hardware validation](docs/hardware-validation.md) |
+| Contribute to the SDK | [Development and contributions](#development) |
 
 ## What's new in v0.4.0
 
@@ -58,6 +92,12 @@ Both are available from the same PyPI package.
 
 These are measured v0.4.0 release results, not
 guarantees of universal hardware compatibility.
+
+The 100% SDK figure refers to statement coverage,
+not complete branch coverage or absence of defects.
+
+Physical validation covers two Pironman 5 Max devices.
+Other recognized models still require real-device testing.
 
 [Explore the v0.4.0 release](https://github.com/ChristophKomenda/python-pironman/releases/tag/v0.4.0)
 
@@ -122,6 +162,26 @@ hardware settings.
 
 The caller owns the aiohttp ClientSession.
 The SDK never closes an externally managed session.
+
+### Your first successful connection
+
+You are ready when:
+
+- The client returns your device metadata.
+- Device measurements are available.
+- The reported model matches your expected hardware,
+  or its model information is explicitly unknown.
+
+You have now completed a read-only API connection.
+
+No Home Assistant installation, cloud account or MQTT
+broker is needed to use the standalone SDK.
+
+Next steps:
+
+- [Handle connection failures safely](docs/developer-quickstart.md)
+- [Understand device identity and capabilities](docs/device-identity.md)
+- [Explore explicit hardware controls](docs/write-api.md)
 
 ## Validate your API
 
@@ -189,6 +249,25 @@ A fully passing strict-profile report contains:
 ```
 
 Illustrative excerpt from a successful report.
+
+### Understand the result
+
+| Exit status | Meaning | Next action |
+| --- | --- | --- |
+| `0` | Validation completed successfully | Retain the report and inspect test counts and skips |
+| `1` | Conformance tests failed | Investigate the reported failures |
+| `2` | API validation was not tested | Review the report and check prerequisites |
+| `3` | Validation could not complete | Check the error, dependencies and output path |
+
+Invalid command-line arguments can also produce exit status `2`.
+In that case, review the usage message; a report may not exist.
+
+A successful process exit does not necessarily mean every
+optional capability was tested. Review the report summary.
+
+Use `--help` to explore available parameters.
+Choose a new report filename for every run;
+existing reports are never overwritten by the live CLI.
 
 ### 4. Compare software releases
 
@@ -412,6 +491,9 @@ physical hardware validation.
 
 ### Physical device validation
 
+<details>
+<summary>View historical v0.1.0 hardware test results</summary>
+
 Version 0.1.0 was validated on two separate physical
 Pironman 5 Max devices running API version 1.3.21.
 
@@ -428,7 +510,12 @@ Pironman 5 Max devices running API version 1.3.21.
 The published PyPI package was installed in a clean
 Python environment and tested against both devices.
 
+</details>
+
 ### Version 0.2.0 validation
+
+<details>
+<summary>View historical hardware control validation</summary>
 
 | Validation | Result |
 | --- | --- |
@@ -445,6 +532,8 @@ validation, not a guarantee of current or universal coverage.
 See [Hardware validation](docs/hardware-validation.md)
 and [GitHub Actions](https://github.com/ChristophKomenda/python-pironman/actions)
 for available validation evidence.
+
+</details>
 
 ### Version 0.4.0 — API Conformance & Developer Toolkit
 
@@ -481,6 +570,9 @@ They do not guarantee complete branch coverage,
 universal compatibility or absence of defects.
 
 ### Version 0.3.1 — Quality & Reliability
+
+<details>
+<summary>View earlier reliability and API contract tests</summary>
 
 This release strengthens the public SDK contracts
 without changing runtime behavior or dependencies.
@@ -523,6 +615,8 @@ Related pull requests:
 These results do not guarantee complete branch coverage,
 universal hardware compatibility or absence of defects.
 
+</details>
+
 ### Development quality
 
 The project uses:
@@ -554,6 +648,7 @@ release notes before upgrading.
 
 | Resource | Purpose |
 | --- | --- |
+| [Developer quick start](docs/developer-quickstart.md) | First connection, error recovery and safe application design |
 | [Live API conformance](conformance/README.md) | Validate physical devices |
 | [Vendor compatibility](conformance/COMPATIBILITY.md) | Compare software releases and detect regressions |
 | [Architecture](docs/architecture.md) | Understand the SDK design |
@@ -708,6 +803,28 @@ Replace the example address with your actual device.
 ## Contributing
 
 Help improve the Pironman ecosystem.
+
+**You do not need to contribute code to make a difference.**
+
+A useful compatibility report includes:
+
+- Your Pironman hardware model.
+- The vendor software version.
+- The Python SDK version.
+- The conformance profile and expected model.
+- A redacted report with reproducible results.
+
+Successful hardware checks are valuable feedback, too.
+
+If you maintain vendor software, repeat the same
+conformance configuration before and after updates
+to identify potential API regressions.
+
+[Run the hardware validation guide](docs/hardware-validation.md)
+· [Compare vendor software releases](conformance/COMPATIBILITY.md)
+
+Your results can help other developers understand which
+hardware and API combinations have been verified.
 
 - Report reproducible API issues.
 - Share hardware compatibility results.
