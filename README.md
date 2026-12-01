@@ -243,3 +243,24 @@ Sponsorship is voluntary and helps support sustainable,
 local-first open-source development.
 
 <!-- github-sponsors:end -->
+
+### Device identity
+
+The client can retrieve an Ethernet MAC identity candidate
+using the existing Pironman REST API:
+
+```python
+identity = await client.async_get_device_identity()
+```
+
+The implementation uses `mac_eth0` from `get-ips`.
+
+Invalid, multicast and locally administered MAC addresses
+are rejected. Missing identity information returns `None`.
+
+This is the configured Ethernet MAC, not a guaranteed
+permanent hardware identifier. Consumers should persist
+their selected identity and handle identity changes explicitly.
+
+No ARP lookup, SSH connection or vendor software modification
+is required.

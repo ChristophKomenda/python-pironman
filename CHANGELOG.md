@@ -1,3 +1,13 @@
+# Device identity update
+
+## v0.3.0
+
+- Add API-based Ethernet identity resolution.
+- Validate and normalize MAC addresses.
+- Add async_get_device_identity().
+- Never fall back automatically to virtual or WLAN interfaces.
+- Document configured MAC stability limitations.
+
 # Changelog
 
 ## 0.2.0

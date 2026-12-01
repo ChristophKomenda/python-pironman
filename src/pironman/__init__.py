@@ -9,6 +9,7 @@ from .exceptions import (
     PironmanResponseError,
     PironmanTimeoutError,
 )
+from .identity import extract_device_identity, normalize_mac
 
 __all__ = [
     "PironmanAPIError",
@@ -18,4 +19,6 @@ __all__ = [
     "PironmanError",
     "PironmanResponseError",
     "PironmanTimeoutError",
+    "extract_device_identity",
+    "normalize_mac",
 ]
