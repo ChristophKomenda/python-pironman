@@ -1,5 +1,45 @@
 # Changelog
 
+## v0.5.0 — Shared Measurement Contract
+
+### Public SDK additions
+
+- Add the optional numeric_measurement helper (#27).
+- Preserve finite floats and arbitrary-size integers.
+- Reject boolean and malformed numeric readings.
+- Keep raw API responses unchanged.
+
+### Reliability
+
+- Reject invalid TCP port types (#26).
+- Reject boolean and non-finite request timeouts (#26).
+- Verify SDK import isolation from synchronous tooling.
+
+### Quality assurance
+
+- Expand numeric edge-case regression coverage.
+- Preserve the complete SDK statement coverage gate.
+- Preserve strict mypy and formatting checks.
+- Extend installed-wheel public API validation.
+- Validate the distribution independently of the source tree.
+
+### Compatibility
+
+- Existing valid client configurations remain supported.
+- Existing API methods and hardware controls are preserved.
+- No new mandatory runtime dependencies.
+- Python 3.12 or newer remains required.
+- Home Assistant Core and HACS dependency upgrades
+  remain separate changes.
+
+No new physical hardware compatibility is claimed.
+
+### Pull requests
+
+- #26 — SDK configuration and import isolation.
+- #27 — Shared numeric measurement contract.
+
+
 ## v0.4.1 — Quality & Package Assurance
 
 This maintenance release expands automated SDK quality

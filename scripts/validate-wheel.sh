@@ -26,6 +26,17 @@ assert importlib.util.find_spec("pytest") is None
 
 print("Installed SDK:", version("python-pironman"))
 print("PASS: No mandatory pytest dependency")
+
+from pironman import numeric_measurement
+
+assert numeric_measurement(0) == 0
+assert numeric_measurement(45.5) == 45.5
+assert numeric_measurement(10**400) == 10**400
+assert numeric_measurement(True) is None
+assert numeric_measurement(float("nan")) is None
+
+print("PASS: Installed numeric measurement contract")
+
 PY
 
     "$BIN/pironman-conformance" --help

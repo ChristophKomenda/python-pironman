@@ -10,6 +10,7 @@ expected = (
     "PironmanDeviceInfo",
     "PironmanAPIError",
     "normalize_mac",
+    "numeric_measurement",
 )
 
 for name in expected:
@@ -24,3 +25,11 @@ assert not any(
 print("PASS: SDK import isolated from conformance tooling")
 
 print(f"SDK version: {version('python-pironman')}")
+
+
+assert pironman.numeric_measurement(45.5) == 45.5
+assert pironman.numeric_measurement(10**400) == 10**400
+assert pironman.numeric_measurement(False) is None
+assert pironman.numeric_measurement(float("nan")) is None
+
+print("PASS: Public numeric measurement contract")
