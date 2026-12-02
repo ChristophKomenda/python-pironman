@@ -74,7 +74,24 @@ must already be running and its API must be reachable.
 | Test a new hardware model | [Hardware validation](docs/hardware-validation.md) |
 | Contribute to the SDK | [Development and contributions](#development) |
 
-## What's new in v0.4.0
+## What's new in v0.5.0
+
+A shared numeric validation contract for applications
+and Home Assistant integrations.
+
+- Validate individual numeric telemetry values.
+- Preserve large integer counters and finite floats.
+- Reject booleans and malformed numeric measurements.
+- Preserve unmodified vendor API responses.
+- Harden client port and timeout validation.
+
+See the [numeric measurement contract](docs/measurement-contract.md)
+for accepted values and compatibility details.
+
+Release-specific validation results are available through
+the GitHub release and CI evidence.
+
+## v0.4.0 release evidence
 
 Build integrations with the SDK.
 Validate API compatibility with the optional toolkit.
@@ -118,7 +135,7 @@ python -m pip install python-pironman
 For reproducible deployments, pin a specific version:
 
 ```bash
-python -m pip install python-pironman==0.4.0
+python -m pip install python-pironman==0.5.0
 ```
 
 ### 2. Connect
