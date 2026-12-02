@@ -6,7 +6,7 @@ Two separate physical Pironman 5 Max devices were tested
 using the standalone asynchronous Python client.
 
 | Property | Device A | Device B |
-|---|---|---|
+| --- | --- | --- |
 | API version | 1.3.21 | 1.3.21 |
 | Connection | Local | Remote LAN |
 | Device metadata fields | 6 | 6 |
@@ -22,7 +22,7 @@ No hardware configuration was changed.
 
 Persistent device identity remains pending upstream review.
 
-Related: https://github.com/sunfounder/pironman5/pull/130
+Related: <https://github.com/sunfounder/pironman5/pull/130>
 
 ## Version 0.2.0 - Read and write API validation
 

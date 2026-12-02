@@ -33,7 +33,7 @@ The library does not independently verify UID uniqueness
 or persistence.
 
 Upstream proposal:
-https://github.com/sunfounder/pironman5/pull/130
+<https://github.com/sunfounder/pironman5/pull/130>
 
 ## Capabilities
 

@@ -1,0 +1,80 @@
+name: Documentation and Package Evidence
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  documentation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Markdown validation
+        run: |
+          npx --yes markdownlint-cli2@0.24.2 \
+            "README.md" \
+            "CONTRIBUTING.md" \
+            "docs/**/*.md" \
+            "conformance/**/*.md"
+
+  evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+
+      - name: Validate package metadata
+        run: |
+          python - <<'PY'
+          import json
+          import tomllib
+          from pathlib import Path
+
+          with open("pyproject.toml", "rb") as file:
+              project = tomllib.load(file)["project"]
+
+          assert project["name"] == "python-pironman"
+          assert project["version"]
+          assert project["requires-python"]
+          assert Path("src/pironman/py.typed").is_file()
+          assert Path("LICENSE").is_file()
+          assert Path(project["readme"]).is_file()
+
+          report = {
+              "name": project["name"],
+              "version": project["version"],
+              "requires_python": project["requires-python"],
+              "license": project.get("license"),
+              "dependencies": project["dependencies"],
+              "typed_package": True,
+          }
+
+          Path("package-evidence.json").write_text(
+              json.dumps(report, indent=2) + "\n"
+          )
+
+          print(json.dumps(report, indent=2))
+          PY
+
+      - name: Upload package evidence
+        uses: actions/upload-artifact@v6
+        with:
+          name: sdk-package-evidence
+          path: package-evidence.json
+          if-no-files-found: error
