@@ -1,0 +1,72 @@
+name: Package Security and API Contract
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  security:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+
+      - name: Install security tooling
+        run: python -m pip install pip-audit build twine
+
+      - name: Build distribution
+        run: python -m build
+
+      - name: Validate distributions
+        run: python -m twine check dist/*
+
+      - name: Validate installed package and API
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          python -m venv "$RUNNER_TEMP/package"
+
+          PY="$RUNNER_TEMP/package/bin/python"
+
+          "$PY" -m pip install dist/*.whl
+          "$PY" -m pip check
+
+          cd "$RUNNER_TEMP"
+
+          "$PY" \
+            "$GITHUB_WORKSPACE/.github/scripts/validate-public-api.py"
+
+          "$PY" -m pip freeze \
+            > "$GITHUB_WORKSPACE/package-dependencies.txt"
+
+      - name: Audit installed runtime dependencies
+        run: |
+          grep -vi '^python-pironman==' \
+            package-dependencies.txt \
+            > runtime-dependencies.txt
+
+          python -m pip_audit \
+            -r runtime-dependencies.txt \
+            --format json \
+            --output dependency-audit.json
+
+      - name: Upload security evidence
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: sdk-security-evidence
+          path: |
+            package-dependencies.txt
+            runtime-dependencies.txt
+            dependency-audit.json
+          if-no-files-found: warn
