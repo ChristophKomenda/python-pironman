@@ -212,7 +212,7 @@ async def test_invalid_host(host):
             PironmanClient(host, session)
 
 
-@pytest.mark.parametrize("port", [0, -1, 65536])
+@pytest.mark.parametrize("port", [0, -1, 65536, True, False, 34001.5])
 async def test_invalid_port(port):
     """Reject invalid TCP ports."""
     async with aiohttp.ClientSession() as session:
@@ -220,11 +220,14 @@ async def test_invalid_port(port):
             PironmanClient(HOST, session, port=port)
 
 
-async def test_invalid_timeout():
-    """Reject non-positive timeouts."""
+@pytest.mark.parametrize(
+    "timeout", [0, -1, True, False, float("nan"), float("inf"), float("-inf")]
+)
+async def test_invalid_timeout(timeout):
+    """Reject invalid and non-finite timeouts."""
     async with aiohttp.ClientSession() as session:
         with pytest.raises(ValueError):
-            PironmanClient(HOST, session, timeout=0)
+            PironmanClient(HOST, session, timeout=timeout)
 
 
 async def test_bracketed_ipv6():
