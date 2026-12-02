@@ -1,5 +1,6 @@
 """Asynchronous client for the local Pironman REST API."""
 
+import math
 from typing import Any, cast
 
 import aiohttp
@@ -36,11 +37,11 @@ class PironmanClient:
         if any(char.isspace() for char in host):
             raise ValueError("Invalid Pironman host")
 
-        if not 1 <= port <= 65535:
+        if type(port) is not int or not 1 <= port <= 65535:
             raise ValueError("Invalid Pironman API port")
 
-        if timeout <= 0:
-            raise ValueError("Timeout must be positive")
+        if isinstance(timeout, bool) or not math.isfinite(timeout) or timeout <= 0:
+            raise ValueError("Timeout must be finite and positive")
 
         if host.startswith("[") and host.endswith("]"):
             host = host[1:-1]
