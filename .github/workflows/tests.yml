@@ -48,6 +48,28 @@ jobs:
             --cov-report=term-missing \
             --cov-fail-under=95
 
+      - name: Measure SDK branch coverage
+        run: |
+          python -m pytest tests \
+            --cov=pironman \
+            --cov-branch \
+            --cov-fail-under=0 \
+            --cov-report=term-missing \
+            --cov-report=xml:branch-coverage.xml \
+            --cov-report=json:branch-coverage.json \
+            --junitxml=branch-test-results.xml
+
+      - name: Upload branch coverage evidence
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: sdk-coverage-${{ matrix.python-version }}
+          path: |
+            branch-coverage.xml
+            branch-coverage.json
+            branch-test-results.xml
+          if-no-files-found: warn
+
       - name: Build distribution
         run: python -m build
 
@@ -56,3 +78,15 @@ jobs:
 
       - name: Validate optional CLI installation
         run: bash scripts/validate-wheel.sh dist/*.whl
+
+      - name: Smoke test installed wheel
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m venv "$RUNNER_TEMP/wheel-smoke"
+          PY="$RUNNER_TEMP/wheel-smoke/bin/python"
+          "$PY" -m pip install dist/*.whl
+          "$PY" -m pip check
+          cd "$RUNNER_TEMP"
+          "$PY" -c "from pironman import PironmanClient, PironmanDeviceInfo"
+          "$PY" -c "from importlib.metadata import version; print(version('python-pironman'))"
