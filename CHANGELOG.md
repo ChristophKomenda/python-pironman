@@ -1,5 +1,41 @@
 # Changelog
 
+## v0.4.1 — Quality & Package Assurance
+
+This maintenance release expands automated SDK quality
+assurance without introducing new hardware features.
+
+### Quality improvements
+
+- Automated branch coverage reports.
+- Installed-wheel validation across Python 3.12–3.14.
+- Runtime dependency vulnerability auditing.
+- Public API contract smoke tests.
+- Automated Markdown validation.
+- Machine-readable package and engineering evidence.
+
+### Compatibility
+
+- Existing public API preserved.
+- No new mandatory runtime dependencies.
+- Python 3.12 or newer remains required.
+- Existing hardware support scope remains unchanged.
+
+### Validation
+
+- Existing SDK statement coverage gate remains at 100%.
+- Existing conformance coverage gate remains enforced.
+- Release distribution and installed-wheel validation.
+- Dependency security and documentation checks.
+
+No new physical-device validation is claimed.
+
+### Pull requests
+
+- #22 — Branch coverage and wheel validation.
+- #23 — Package security and public API contract.
+- #24 — Documentation and package evidence.
+
 ## v0.4.0 — API Conformance & Developer Toolkit
 
 
