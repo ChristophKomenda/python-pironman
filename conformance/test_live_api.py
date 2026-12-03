@@ -12,6 +12,7 @@ from pironman import PironmanClient, normalize_mac
 from pironman.exceptions import PironmanAPIError
 
 from .conftest import LiveOptions
+from .contracts import validate_payload
 
 
 @asynccontextmanager
@@ -62,6 +63,11 @@ async def test_device_info_contract(live_options: LiveOptions) -> None:
 
         assert isinstance(info, dict)
         assert info, "Device metadata must not be empty"
+        assert not validate_payload(
+            "get-device-info",
+            info,
+            strict=live_options["strict"],
+        )
 
 
 async def test_typed_metadata_contract(live_options: LiveOptions) -> None:
@@ -111,6 +117,11 @@ async def test_measurement_contract(live_options: LiveOptions) -> None:
 
         assert isinstance(measurements, dict)
         assert measurements, "Measurement object is empty"
+        assert not validate_payload(
+            "get-data",
+            measurements,
+            strict=live_options["strict"],
+        )
 
 
 async def test_configuration_contract(live_options: LiveOptions) -> None:
@@ -119,6 +130,10 @@ async def test_configuration_contract(live_options: LiveOptions) -> None:
         configuration = await client.async_get_config()
 
         assert isinstance(configuration, dict)
+        assert not validate_payload(
+            "get-config",
+            configuration,
+        )
 
 
 async def test_capability_metadata(live_options: LiveOptions) -> None:
