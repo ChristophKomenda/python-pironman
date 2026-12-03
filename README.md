@@ -5,15 +5,21 @@
 An independent, asynchronous Python SDK and API
 conformance toolkit for SunFounder Pironman hardware.
 
-Read Raspberry Pi hardware measurements, build local-first integrations
-and validate Pironman REST APIs before shipping new software.
+- **Build:** turn local hardware data into useful Python applications.
+- **Validate:** verify API behavior and detect compatibility regressions.
+- **Ship with confidence:** make integration decisions based on
+  reproducible tests and real hardware evidence.
 
-**One Python package. Two complementary workflows:**
+**One Python package. Two complementary workflows.**
 
-- **SDK:** Build applications that monitor and control supported Pironman hardware.
-- **Conformance toolkit:** Test API compatibility and compare vendor software releases.
+| Build an application | Validate a hardware API |
+| --- | --- |
+| Read typed hardware measurements. | Run reproducible conformance checks. |
+| Monitor and control supported devices. | Compare vendor software releases. |
+| [Read your first device data](#quick-start) | [Create your first validation report](#validate-your-api) |
 
-The toolkit is optional. Applications using only the SDK do not need
+The conformance toolkit is optional.
+Applications using only the SDK do not need
 the additional testing dependencies.
 
 [![PyPI](https://img.shields.io/pypi/v/python-pironman?logo=pypi&logoColor=white)](https://pypi.org/project/python-pironman/)
@@ -22,101 +28,79 @@ the additional testing dependencies.
 [![License](https://img.shields.io/github/license/ChristophKomenda/python-pironman)](LICENSE)
 [![GitHub Release](https://img.shields.io/github/v/release/ChristophKomenda/python-pironman)](https://github.com/ChristophKomenda/python-pironman/releases)
 
-[![SDK Coverage](https://img.shields.io/badge/SDK%20coverage-100%25-brightgreen)](https://github.com/ChristophKomenda/python-pironman/releases/tag/v0.4.0)
-[![Toolkit Coverage](https://img.shields.io/badge/Toolkit%20coverage-97.07%25-brightgreen)](https://github.com/ChristophKomenda/python-pironman/releases/tag/v0.4.0)
-[![Automated Tests](https://img.shields.io/badge/Automated%20tests-334-brightgreen)](https://github.com/ChristophKomenda/python-pironman/releases/tag/v0.4.0)
+[![SDK Statement Coverage](https://img.shields.io/badge/v0.6.0%20SDK%20statements-100%25-brightgreen)](https://github.com/ChristophKomenda/python-pironman/releases/tag/v0.6.0)
+[![SDK Branch Coverage](https://img.shields.io/badge/v0.6.0%20SDK%20branches-100%25-brightgreen)](https://github.com/ChristophKomenda/python-pironman/releases/tag/v0.6.0)
+[![Toolkit Reporting Coverage](https://img.shields.io/badge/v0.6.0%20toolkit%20reporting%20and%20CLI-97.16%25-brightgreen)](https://github.com/ChristophKomenda/python-pironman/releases/tag/v0.6.0)
+[![Hardware Conformance](https://img.shields.io/badge/v0.6.0%20hardware%20checks-26%2F26-brightgreen)](https://github.com/ChristophKomenda/python-pironman/releases/tag/v0.6.0)
 
-**Local-first · Async Python · Read-only API validation ·
-Regression detection · MIT licensed**
+**Local-first · Async Python · Typed measurements ·
+Read-only API validation · Regression detection · MIT licensed**
 
 [Quick start](#quick-start) ·
 [Validate your API](#validate-your-api) ·
 [Hardware compatibility](#hardware-compatibility) ·
-[Documentation](#documentation) ·
-[PyPI](https://pypi.org/project/python-pironman/) ·
-[Releases](https://github.com/ChristophKomenda/python-pironman/releases)
+[Quality evidence](#quality-and-hardware-validation) ·
+[Documentation](#documentation)
 
 ## Get started
 
-Requires Python 3.12 or newer.
+**Choose the outcome you want to achieve.**
+
+Python 3.12 or newer is required.
 Use an activated virtual environment.
 
-**Build an application:**
+### Build a Python application
 
 ```bash
 python -m pip install python-pironman
 ```
 
-**Validate a hardware API:**
+[Make your first read-only API connection](#quick-start).
+
+### Validate a hardware API
 
 ```bash
 python -m pip install "python-pironman[conformance]"
 ```
 
-Already using Home Assistant? Install the
-[Pironman integration](https://github.com/ChristophKomenda/pironman5-homeassistant-container)
+[Create your first conformance report](#validate-your-api).
+
+### Monitor hardware in Home Assistant
+
+Already using Home Assistant?
+
+Install the [Pironman integration](https://github.com/ChristophKomenda/pironman5-homeassistant-container)
 through HACS instead. Home Assistant manages its SDK dependency.
+
+### Before you connect
+
+- Python 3.12 or newer is available.
+- SunFounder Pironman software is running.
+- The local REST API is reachable from your application.
+- The default API port is 34001.
 
 The package is currently classified as pre-alpha.
 Pin versions for reproducible deployments.
 
-For the first connection, your Pironman software
-must already be running and its API must be reachable.
+No cloud account or MQTT broker is required.
 
-## Choose your path
+## What's new in v0.6.0
 
-| Your goal | Recommended starting point |
-| --- | --- |
-| Build a Python application or integration | [Read your first device data](#quick-start) |
-| Validate an API or vendor software release | [Run the conformance toolkit](#validate-your-api) |
-| Monitor Pironman in Home Assistant | [Install the HACS integration](https://github.com/ChristophKomenda/pironman5-homeassistant-container) |
-| Explore hardware controls | [Read and write API documentation](#supported-rest-endpoints) |
-| Test a new hardware model | [Hardware validation](docs/hardware-validation.md) |
-| Contribute to the SDK | [Development and contributions](#development) |
+**Turn raw hardware data into reliable application decisions.**
 
-## What's new in v0.5.0
+- Typed telemetry snapshots through PironmanMeasurements.
+- Typed numeric, boolean and text accessors.
+- Explicit distinction between missing and unavailable values.
+- Preservation of unknown vendor fields and raw measurements.
+- Strict typing across SDK and conformance toolkit.
+- Automated SDK statement and branch coverage gates.
+- Installed-wheel consumer typing validation.
 
-A shared numeric validation contract for applications
-and Home Assistant integrations.
+Existing raw API methods remain available.
+No new mandatory runtime dependencies were introduced.
 
-- Validate individual numeric telemetry values.
-- Preserve large integer counters and finite floats.
-- Reject booleans and malformed numeric measurements.
-- Preserve unmodified vendor API responses.
-- Harden client port and timeout validation.
-
-See the [numeric measurement contract](docs/measurement-contract.md)
-for accepted values and compatibility details.
-
-Release-specific validation results are available through
-the GitHub release and CI evidence.
-
-## v0.4.0 release evidence
-
-Build integrations with the SDK.
-Validate API compatibility with the optional toolkit.
-
-Both are available from the same PyPI package.
-
-| Release validation | Result |
-| --- | ---: |
-| Automated regression tests | 334/334 |
-| SDK statement coverage | 100% |
-| Reporting, comparison and CLI statement coverage | 97.07% |
-| Published-package live hardware tests | 26/26 |
-| Physical Pironman 5 Max devices | 2 |
-| Failed or skipped regression tests | 0 |
-
-These are measured v0.4.0 release results, not
-guarantees of universal hardware compatibility.
-
-The 100% SDK figure refers to statement coverage,
-not complete branch coverage or absence of defects.
-
-Physical validation covers two Pironman 5 Max devices.
-Other recognized models still require real-device testing.
-
-[Explore the v0.4.0 release](https://github.com/ChristophKomenda/python-pironman/releases/tag/v0.4.0)
+[Explore the v0.6.0 release](https://github.com/ChristophKomenda/python-pironman/releases/tag/v0.6.0) ·
+[Measurement contract](docs/measurement-contract.md)
 
 ## Quick start
 
@@ -135,7 +119,7 @@ python -m pip install python-pironman
 For reproducible deployments, pin a specific version:
 
 ```bash
-python -m pip install python-pironman==0.5.0
+python -m pip install python-pironman==0.6.0
 ```
 
 ### 2. Connect
@@ -160,12 +144,13 @@ async def main():
         client = PironmanClient("192.0.2.10", session)
 
         info = await client.async_get_device_metadata()
-        measurements = await client.async_get_data()
+        measurements = await client.async_get_measurements()
 
         print(info.name)
         print(info.model)
         print(info.version)
-        print(measurements)
+        print(measurements.numeric("cpu_temperature"))
+        print(measurements.raw())
 
 
 asyncio.run(main())
@@ -180,7 +165,7 @@ hardware settings.
 The caller owns the aiohttp ClientSession.
 The SDK never closes an externally managed session.
 
-### Your first successful connection
+### First milestone: connected
 
 You are ready when:
 
@@ -189,7 +174,12 @@ You are ready when:
 - The reported model matches your expected hardware,
   or its model information is explicitly unknown.
 
-You have now completed a read-only API connection.
+If these checks pass, you have completed
+your first read-only API connection.
+
+If a measurement is unavailable, inspect the raw
+snapshot and device capabilities before treating
+the missing value as a connection failure.
 
 No Home Assistant installation, cloud account or MQTT
 broker is needed to use the standalone SDK.
@@ -216,7 +206,7 @@ Requires Python 3.12 or newer.
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-python -m pip install "python-pironman[conformance]==0.4.0"
+python -m pip install "python-pironman[conformance]==0.6.0"
 ```
 
 No repository checkout is required.
@@ -245,7 +235,7 @@ Ethernet identity and repeated and concurrent reads.
 > The toolkit performs read-only requests.
 > It does not change fan, RGB, OLED or network settings.
 
-### 3. Review the result
+### 3. First milestone: a validation report
 
 The command prints a reduced JSON report and saves
 it to the requested output file.
@@ -286,7 +276,9 @@ Use `--help` to explore available parameters.
 Choose a new report filename for every run;
 existing reports are never overwritten by the live CLI.
 
-### 4. Compare software releases
+### 4. Build a repeatable validation workflow
+
+Establish a baseline before changing vendor software.
 
 Store the report as a compatibility record.
 Repeat the same validation after a vendor software
@@ -306,7 +298,7 @@ update and compare the results.
 This is an independently maintained SDK-level testing
 tool, not an official SunFounder certification.
 
-## What can you build?
+## Turn hardware data into useful applications
 
 | Use case | What the SDK provides |
 | --- | --- |
@@ -322,12 +314,13 @@ The SDK provides communication primitives.
 Dashboards, discovery workflows, alerting and application
 logic are implemented by the consuming application.
 
-## Features
+## Capabilities at a glance
 
 | Feature | Benefit |
 | --- | --- |
 | Async HTTP | Non-blocking communication using aiohttp |
 | Local REST API | No external account or cloud dependency |
+| Typed measurements | Access numeric, boolean and text telemetry safely |
 | Typed metadata | Structured device and capability information |
 | Model detection | Recognition of Pironman 5 family models |
 | Device identity | Optional vendor UID and Ethernet identity candidate |
@@ -503,8 +496,51 @@ See [Device identity and capabilities](docs/device-identity.md).
 
 ## Quality and hardware validation
 
-The SDK combines automated testing with
-physical hardware validation.
+**Confidence comes from evidence, not coverage alone.**
+
+The project combines automated regression testing,
+strict type checking, installed-package validation
+and physical hardware conformance checks.
+
+### Current release evidence — v0.6.0
+
+| Validation | Result |
+| --- | ---: |
+| SDK statement coverage | 100% |
+| SDK branch coverage | 100% |
+| Strict mypy | Zero errors |
+| Conformance regression tests | 134 passed |
+| Conformance reporting and CLI coverage | 97.16% |
+| Physical conformance checks | 26/26 passed |
+| Physical devices tested | Two Pironman 5 Max |
+| Device software | 1.3.21 |
+| Live typed measurement validation | Passed |
+| Installed-wheel typing | Passed |
+
+These are measured, release-specific results.
+
+Coverage applies to the respective source modules.
+It does not guarantee absence of defects or universal
+hardware compatibility.
+
+Physical validation covers two Pironman 5 Max devices.
+Other recognized models still require real-device testing.
+
+[Release evidence](https://github.com/ChristophKomenda/python-pironman/releases/tag/v0.6.0) ·
+[Continuous integration](https://github.com/ChristophKomenda/python-pironman/actions) ·
+[Hardware validation](docs/hardware-validation.md)
+
+### Validate your own environment
+
+1. Run the read-only conformance toolkit.
+2. Review the report, including skipped checks.
+3. Save a versioned compatibility baseline.
+4. Repeat after changing vendor software.
+5. Compare the results before deploying.
+
+[Start your validation](#validate-your-api).
+
+### Historical validation evidence
 
 ### Physical device validation
 
@@ -554,6 +590,9 @@ for available validation evidence.
 
 ### Version 0.4.0 — API Conformance & Developer Toolkit
 
+<details>
+<summary>View historical v0.4.0 release evidence</summary>
+
 The standalone SDK now includes an independently
 maintained API compatibility and regression testing toolkit.
 
@@ -585,6 +624,8 @@ dependencies. Conformance dependencies are optional.
 Coverage figures refer to the measured modules.
 They do not guarantee complete branch coverage,
 universal compatibility or absence of defects.
+
+</details>
 
 ### Version 0.3.1 — Quality & Reliability
 
@@ -639,7 +680,9 @@ universal hardware compatibility or absence of defects.
 The project uses:
 
 - Python 3.12, 3.13 and 3.14 CI testing.
-- Strict mypy type checking.
+- Strict mypy type checking across SDK and toolkit.
+- Enforced SDK statement and branch coverage.
+- Installed-wheel consumer type validation.
 - Ruff linting and formatting.
 - Automated asynchronous HTTP tests.
 - Wheel and source distribution validation.
@@ -692,11 +735,14 @@ Related upstream work:
 
 - [Upstream device identity proposal](https://github.com/sunfounder/pironman5/pull/130)
 
-The long-term goal is to support a potential
-official Home Assistant Core integration through
-this standalone library.
+This standalone library also provides the foundation
+for a proposed Home Assistant Core integration.
 
-Core acceptance is not guaranteed.
+[View the Core proposal](https://github.com/home-assistant/core/pull/196000).
+
+The proposal remains subject to Home Assistant's
+review and acceptance process. Core inclusion is
+not guaranteed.
 
 Vendor developers, integration maintainers and
 hardware testers are welcome to contribute to
@@ -783,10 +829,22 @@ source .venv/bin/activate
 python -m pip install -e ".[test,conformance]"
 ```
 
-Run the test suite:
+Check code quality:
 
 ```bash
-python -m pytest --cov=pironman --cov-report=term-missing --cov-fail-under=100
+ruff check .
+ruff format --check .
+mypy --no-incremental src conformance
+```
+
+Run the SDK statement and branch coverage gate:
+
+```bash
+python -m pytest tests \
+    --cov=pironman \
+    --cov-branch \
+    --cov-report=term-missing \
+    --cov-fail-under=100
 ```
 
 Run the conformance tool regression tests:
@@ -819,7 +877,9 @@ Replace the example address with your actual device.
 
 ## Contributing
 
-Help improve the Pironman ecosystem.
+Help make Pironman compatibility easier to verify.
+
+**Start with one device, one report or one improvement.**
 
 **You do not need to contribute code to make a difference.**
 
@@ -832,6 +892,12 @@ A useful compatibility report includes:
 - A redacted report with reproducible results.
 
 Successful hardware checks are valuable feedback, too.
+
+A passing report can help establish compatibility
+evidence for other users of the same hardware model.
+
+A failing report can help identify an API regression
+before it affects more integrations.
 
 If you maintain vendor software, repeat the same
 conformance configuration before and after updates
