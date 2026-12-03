@@ -34,7 +34,7 @@ jobs:
         run: ruff format --check .
 
       - name: Type checking
-        run: mypy src
+        run: mypy --no-incremental src conformance
 
       - name: Tests
         run: pytest --cov=pironman --cov-report=term-missing --cov-fail-under=100
@@ -53,7 +53,7 @@ jobs:
           python -m pytest tests \
             --cov=pironman \
             --cov-branch \
-            --cov-fail-under=0 \
+            --cov-fail-under=100 \
             --cov-report=term-missing \
             --cov-report=xml:branch-coverage.xml \
             --cov-report=json:branch-coverage.json \
@@ -90,3 +90,13 @@ jobs:
           cd "$RUNNER_TEMP"
           "$PY" -c "from pironman import PironmanClient, PironmanDeviceInfo"
           "$PY" -c "from importlib.metadata import version; print(version('python-pironman'))"
+
+      - name: Validate installed wheel typing
+        shell: bash
+        run: |
+          set -euo pipefail
+          PY="$RUNNER_TEMP/wheel-smoke/bin/python"
+          "$PY" -m pip install mypy
+          cd "$RUNNER_TEMP"
+          cp "$GITHUB_WORKSPACE/scripts/check-consumer-types.py" .
+          "$PY" -m mypy --strict --no-incremental check-consumer-types.py
