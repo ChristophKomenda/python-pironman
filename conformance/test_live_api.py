@@ -1,7 +1,9 @@
 """Read-only live conformance tests for the Pironman REST API."""
 
 import asyncio
+from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
+from typing import Never
 
 import aiohttp
 import pytest
@@ -9,9 +11,11 @@ import pytest
 from pironman import PironmanClient, normalize_mac
 from pironman.exceptions import PironmanAPIError
 
+from .conftest import LiveOptions
+
 
 @asynccontextmanager
-async def connect(options):
+async def connect(options: LiveOptions) -> AsyncIterator[PironmanClient]:
     """Create an independent SDK client."""
     async with aiohttp.ClientSession() as session:
         client = PironmanClient(
@@ -26,7 +30,7 @@ async def connect(options):
         assert not session.closed
 
 
-def optional_unavailable(options, message):
+def optional_unavailable(options: LiveOptions, message: str) -> Never:
     """Handle optional metadata according to the test profile."""
     if options["strict"]:
         pytest.fail(message)
@@ -34,7 +38,7 @@ def optional_unavailable(options, message):
     pytest.skip(message)
 
 
-async def read_network(client, options):
+async def read_network(client: PironmanClient, options: LiveOptions) -> object:
     """Read optional network metadata."""
     try:
         return await client.async_get_ips()
@@ -51,7 +55,7 @@ async def read_network(client, options):
         raise
 
 
-async def test_device_info_contract(live_options):
+async def test_device_info_contract(live_options: LiveOptions) -> None:
     """Require a successful device metadata object."""
     async with connect(live_options) as client:
         info = await client.async_get_device_info()
@@ -60,7 +64,7 @@ async def test_device_info_contract(live_options):
         assert info, "Device metadata must not be empty"
 
 
-async def test_typed_metadata_contract(live_options):
+async def test_typed_metadata_contract(live_options: LiveOptions) -> None:
     """Validate metadata consumed by Python integrations."""
     async with connect(live_options) as client:
         info = await client.async_get_device_metadata()
@@ -75,7 +79,7 @@ async def test_typed_metadata_contract(live_options):
             assert info.version, "Missing software version"
 
 
-async def test_model_recognition(live_options):
+async def test_model_recognition(live_options: LiveOptions) -> None:
     """Check normalized model recognition."""
     async with connect(live_options) as client:
         info = await client.async_get_device_metadata()
@@ -100,7 +104,7 @@ async def test_model_recognition(live_options):
             }
 
 
-async def test_measurement_contract(live_options):
+async def test_measurement_contract(live_options: LiveOptions) -> None:
     """Require a successful measurement object."""
     async with connect(live_options) as client:
         measurements = await client.async_get_data()
@@ -109,7 +113,7 @@ async def test_measurement_contract(live_options):
         assert measurements, "Measurement object is empty"
 
 
-async def test_configuration_contract(live_options):
+async def test_configuration_contract(live_options: LiveOptions) -> None:
     """Read configuration without changing hardware."""
     async with connect(live_options) as client:
         configuration = await client.async_get_config()
@@ -117,7 +121,7 @@ async def test_configuration_contract(live_options):
         assert isinstance(configuration, dict)
 
 
-async def test_capability_metadata(live_options):
+async def test_capability_metadata(live_options: LiveOptions) -> None:
     """Validate explicit capability metadata when available."""
     async with connect(live_options) as client:
         raw = await client.async_get_device_info()
@@ -140,7 +144,7 @@ async def test_capability_metadata(live_options):
         )
 
 
-async def test_capability_semantics(live_options):
+async def test_capability_semantics(live_options: LiveOptions) -> None:
     """Distinguish unknown from explicitly absent capabilities."""
     async with connect(live_options) as client:
         info = await client.async_get_device_metadata()
@@ -154,13 +158,13 @@ async def test_capability_semantics(live_options):
                 assert supported is (capability in info.peripherals)
 
 
-async def test_optional_network_endpoint(live_options):
+async def test_optional_network_endpoint(live_options: LiveOptions) -> None:
     """Verify the optional network endpoint is readable."""
     async with connect(live_options) as client:
         await read_network(client, live_options)
 
 
-async def test_ethernet_identity_contract(live_options):
+async def test_ethernet_identity_contract(live_options: LiveOptions) -> None:
     """Validate normalized Ethernet identity candidates."""
     async with connect(live_options) as client:
         network = await read_network(
@@ -189,7 +193,7 @@ async def test_ethernet_identity_contract(live_options):
             )
 
 
-async def test_identity_repeatability(live_options):
+async def test_identity_repeatability(live_options: LiveOptions) -> None:
     """Require identity consistency during repeated requests."""
     async with connect(live_options) as client:
         await read_network(client, live_options)
@@ -209,7 +213,7 @@ async def test_identity_repeatability(live_options):
                 pytest.fail("Ethernet identity changed during validation")
 
 
-async def test_metadata_repeatability(live_options):
+async def test_metadata_repeatability(live_options: LiveOptions) -> None:
     """Validate stable model metadata across repeated requests."""
     async with connect(live_options) as client:
         first = await client.async_get_device_metadata()
@@ -222,7 +226,7 @@ async def test_metadata_repeatability(live_options):
             assert current.peripherals == first.peripherals
 
 
-async def test_repeated_measurement_reads(live_options):
+async def test_repeated_measurement_reads(live_options: LiveOptions) -> None:
     """Check that the API tolerates repeated read-only polling."""
     async with connect(live_options) as client:
         for _ in range(5):
@@ -234,7 +238,7 @@ async def test_repeated_measurement_reads(live_options):
             await asyncio.sleep(0.1)
 
 
-async def test_concurrent_reads(live_options):
+async def test_concurrent_reads(live_options: LiveOptions) -> None:
     """Exercise concurrent read-only SDK operations."""
     async with connect(live_options) as client:
         metadata, measurements, configuration = await asyncio.gather(

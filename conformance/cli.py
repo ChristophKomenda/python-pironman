@@ -17,7 +17,7 @@ from .report import build_report
 EXPECTED_TESTS = 13
 
 
-def valid_port(value):
+def valid_port(value: str) -> int:
     """Validate an explicit API port."""
     port = int(value)
 
@@ -27,7 +27,7 @@ def valid_port(value):
     return port
 
 
-def valid_timeout(value):
+def valid_timeout(value: str) -> float:
     """Require a finite, positive timeout."""
     timeout = float(value)
 
@@ -39,7 +39,7 @@ def valid_timeout(value):
     return timeout
 
 
-def valid_host(value):
+def valid_host(value: str) -> str:
     """Require an explicit hostname or IP address."""
     if (
         not value
@@ -52,7 +52,7 @@ def valid_host(value):
     return value
 
 
-def create_parser():
+def create_parser() -> argparse.ArgumentParser:
     """Configure the public command-line interface."""
     parser = argparse.ArgumentParser(
         prog="pironman-conformance",
@@ -102,7 +102,7 @@ def create_parser():
     return parser
 
 
-def run_validation(args):
+def run_validation(args: argparse.Namespace) -> int:
     """Run only the packaged live suite in an isolated directory."""
     if any(
         importlib.util.find_spec(module) is None
@@ -216,7 +216,7 @@ def run_validation(args):
     return 0
 
 
-def main():
+def main() -> int:
     """Execute the CLI and return a documented exit status."""
     parser = create_parser()
     args = parser.parse_args()

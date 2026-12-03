@@ -10,7 +10,7 @@ from .exceptions import (
     PironmanTimeoutError,
 )
 from .identity import extract_device_identity, normalize_mac
-from .measurement import numeric_measurement
+from .measurement import PironmanMeasurements, numeric_measurement
 
 __all__ = [
     "PironmanAPIError",
@@ -18,6 +18,7 @@ __all__ = [
     "PironmanConnectionError",
     "PironmanDeviceInfo",
     "PironmanError",
+    "PironmanMeasurements",
     "PironmanResponseError",
     "PironmanTimeoutError",
     "extract_device_identity",

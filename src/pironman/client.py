@@ -15,6 +15,7 @@ from .exceptions import (
     PironmanTimeoutError,
 )
 from .identity import extract_device_identity
+from .measurement import PironmanMeasurements
 
 
 class PironmanClient:
@@ -107,6 +108,10 @@ class PironmanClient:
     async def async_get_data(self) -> dict[str, Any]:
         """Return current hardware measurements."""
         return await self._async_get_object("get-data")
+
+    async def async_get_measurements(self) -> PironmanMeasurements:
+        """Return a typed snapshot of current hardware measurements."""
+        return PironmanMeasurements(await self.async_get_data())
 
     async def async_get_config(self) -> dict[str, Any]:
         """Return device configuration."""

@@ -8,6 +8,7 @@ import pironman
 expected = (
     "PironmanClient",
     "PironmanDeviceInfo",
+    "PironmanMeasurements",
     "PironmanAPIError",
     "normalize_mac",
     "numeric_measurement",

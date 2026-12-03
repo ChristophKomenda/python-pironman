@@ -4,11 +4,33 @@ import argparse
 import json
 import xml.etree.ElementTree as ET
 from pathlib import Path
+from typing import NotRequired, TypedDict
 
 COUNTERS = ("tests", "failures", "errors", "skipped")
 
 
-def build_report(root: ET.Element) -> dict:
+class TestResult(TypedDict):
+    name: str
+    status: str
+
+
+class ExecutionMetadata(TypedDict):
+    sdk_version: str
+    profile: str
+    expected_model: str | None
+
+
+class ConformanceReport(TypedDict):
+    schema_version: int
+    suite: str
+    read_only: bool
+    outcome: str
+    summary: dict[str, int]
+    results: list[TestResult]
+    execution: NotRequired[ExecutionMetadata]
+
+
+def build_report(root: ET.Element) -> ConformanceReport:
     """Validate JUnit counters and classify individual test results."""
     if root.tag == "testsuite":
         suites = [root]
@@ -21,7 +43,7 @@ def build_report(root: ET.Element) -> dict:
         raise ValueError("JUnit report contains no test suites")
 
     summary = dict.fromkeys(COUNTERS, 0)
-    results = []
+    results: list[TestResult] = []
 
     for suite in suites:
         declared = {key: int(suite.get(key, "0")) for key in COUNTERS}

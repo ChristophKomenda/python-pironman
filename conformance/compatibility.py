@@ -3,7 +3,11 @@
 import argparse
 import json
 import re
+from collections.abc import Sequence
 from pathlib import Path
+from typing import Literal, TypedDict, cast
+
+from .report import TestResult
 
 STATUSES = {"passed", "failure", "error", "skipped"}
 MODELS = {"base", "mini", "max", "pro_max"}
@@ -13,7 +17,46 @@ LABEL_PATTERN = re.compile(r"[A-Za-z0-9][A-Za-z0-9._+-]{0,79}")
 TEST_PATTERN = re.compile(r"test_[A-Za-z0-9_]+")
 
 
-def validate_report(report):
+class CompatibilityRecord(TypedDict):
+    schema_version: int
+    kind: str
+    model: str
+    software_version: str
+    sdk_version: str
+    profile: str
+    suite_revision: str
+    outcome: str
+    summary: dict[str, int]
+    results: list[TestResult]
+
+
+class TestChange(TypedDict):
+    test: str
+    before: str | None
+    after: str | None
+
+
+class CompatibilityComparison(TypedDict):
+    schema_version: int
+    kind: str
+    model: str
+    profile: str
+    sdk_version: str
+    suite_revision: str
+    baseline_version: str
+    candidate_version: str
+    outcome: str
+    baseline_summary: dict[str, int]
+    candidate_summary: dict[str, int]
+    regressions: list[TestChange]
+    improvements: list[TestChange]
+    missing_tests: list[TestChange]
+    added_tests: list[TestChange]
+    unresolved_failures: list[TestChange]
+    other_changes: list[TestChange]
+
+
+def validate_report(report: object) -> dict[str, str]:
     """Validate the reduced JSON reporting contract."""
     if not isinstance(report, dict):
         raise ValueError("Expected report object")
@@ -35,7 +78,7 @@ def validate_report(report):
     if not isinstance(results, list):
         raise ValueError("Invalid test results")
 
-    tests = {}
+    tests: dict[str, str] = {}
 
     for result in results:
         if not isinstance(result, dict):
@@ -91,21 +134,22 @@ def validate_report(report):
 
 
 def make_record(
-    report,
+    report: object,
     *,
-    model,
-    software_version,
-    sdk_version,
-    profile,
-    suite_revision,
-):
+    model: object,
+    software_version: object,
+    sdk_version: object,
+    profile: object,
+    suite_revision: object,
+) -> CompatibilityRecord:
     """Attach explicit comparison metadata to a validated report."""
     tests = validate_report(report)
+    report = cast(dict[str, object], report)
 
-    if model not in MODELS:
+    if not isinstance(model, str) or model not in MODELS:
         raise ValueError("Unsupported hardware model")
 
-    if profile not in PROFILES:
+    if not isinstance(profile, str) or profile not in PROFILES:
         raise ValueError("Unsupported compatibility profile")
 
     for value in (software_version, sdk_version, suite_revision):
@@ -116,13 +160,13 @@ def make_record(
         "schema_version": 1,
         "kind": "pironman-compatibility-record",
         "model": model,
-        "software_version": software_version,
-        "sdk_version": sdk_version,
+        "software_version": cast(str, software_version),
+        "sdk_version": cast(str, sdk_version),
         "profile": profile,
-        "suite_revision": suite_revision,
-        "outcome": report["outcome"],
+        "suite_revision": cast(str, suite_revision),
+        "outcome": cast(str, report["outcome"]),
         "summary": {
-            key: report["summary"][key]
+            key: cast(dict[str, int], report["summary"])[key]
             for key in ("tests", "passed", "failures", "errors", "skipped")
         },
         "results": [
@@ -131,7 +175,7 @@ def make_record(
     }
 
 
-def validate_record(record):
+def validate_record(record: object) -> CompatibilityRecord:
     """Validate compatibility metadata and test results."""
     if not isinstance(record, dict):
         raise ValueError("Expected compatibility record")
@@ -162,12 +206,14 @@ def validate_record(record):
     )
 
 
-def compare_records(baseline, candidate):
+def compare_records(baseline: object, candidate: object) -> CompatibilityComparison:
     """Detect compatibility changes using matching test identities."""
-    baseline = validate_record(baseline)
-    candidate = validate_record(candidate)
+    before_record = validate_record(baseline)
+    after_record = validate_record(candidate)
 
-    dimensions = (
+    dimensions: tuple[
+        Literal["model", "profile", "sdk_version", "suite_revision"], ...
+    ] = (
         "model",
         "profile",
         "sdk_version",
@@ -175,31 +221,31 @@ def compare_records(baseline, candidate):
     )
 
     for field in dimensions:
-        if baseline[field] != candidate[field]:
+        if before_record[field] != after_record[field]:
             raise ValueError(f"Incompatible comparison dimension: {field}")
 
-    if baseline["outcome"] == "not_tested":
+    if before_record["outcome"] == "not_tested":
         raise ValueError("Baseline was not tested")
 
-    if candidate["outcome"] == "not_tested":
+    if after_record["outcome"] == "not_tested":
         raise ValueError("Candidate was not tested")
 
-    before = {item["name"]: item["status"] for item in baseline["results"]}
+    before = {item["name"]: item["status"] for item in before_record["results"]}
 
-    after = {item["name"]: item["status"] for item in candidate["results"]}
+    after = {item["name"]: item["status"] for item in after_record["results"]}
 
-    regressions = []
-    improvements = []
-    missing = []
-    added = []
-    unresolved = []
-    other_changes = []
+    regressions: list[TestChange] = []
+    improvements: list[TestChange] = []
+    missing: list[TestChange] = []
+    added: list[TestChange] = []
+    unresolved: list[TestChange] = []
+    other_changes: list[TestChange] = []
 
     for name in sorted(before.keys() | after.keys()):
         previous = before.get(name)
         current = after.get(name)
 
-        change = {
+        change: TestChange = {
             "test": name,
             "before": previous,
             "after": current,
@@ -247,15 +293,15 @@ def compare_records(baseline, candidate):
     return {
         "schema_version": 1,
         "kind": "pironman-compatibility-comparison",
-        "model": baseline["model"],
-        "profile": baseline["profile"],
-        "sdk_version": baseline["sdk_version"],
-        "suite_revision": baseline["suite_revision"],
-        "baseline_version": baseline["software_version"],
-        "candidate_version": candidate["software_version"],
+        "model": before_record["model"],
+        "profile": before_record["profile"],
+        "sdk_version": before_record["sdk_version"],
+        "suite_revision": before_record["suite_revision"],
+        "baseline_version": before_record["software_version"],
+        "candidate_version": after_record["software_version"],
         "outcome": outcome,
-        "baseline_summary": baseline["summary"],
-        "candidate_summary": candidate["summary"],
+        "baseline_summary": before_record["summary"],
+        "candidate_summary": after_record["summary"],
         "regressions": regressions,
         "improvements": improvements,
         "missing_tests": missing,
@@ -265,12 +311,12 @@ def compare_records(baseline, candidate):
     }
 
 
-def render_matrix(records):
+def render_matrix(records: Sequence[object]) -> str:
     """Render validated records as a Markdown compatibility matrix."""
     if not records:
         raise ValueError("No compatibility records supplied")
 
-    records = [validate_record(record) for record in records]
+    validated = [validate_record(record) for record in records]
 
     lines = [
         "# Pironman compatibility matrix",
@@ -280,7 +326,7 @@ def render_matrix(records):
     ]
 
     for record in sorted(
-        records,
+        validated,
         key=lambda item: (
             item["model"],
             item["software_version"],
@@ -316,12 +362,16 @@ def render_matrix(records):
     return "\n".join(lines)
 
 
-def load_json(path):
+def load_json(path: str | Path) -> object:
     """Load a JSON report."""
     return json.loads(Path(path).read_text())
 
 
-def write_output(path, content, inputs):
+def write_output(
+    path: str | Path,
+    content: str,
+    inputs: Sequence[str | Path],
+) -> None:
     """Prevent accidentally overwriting source reports."""
     target = Path(path)
 
@@ -332,7 +382,7 @@ def write_output(path, content, inputs):
     print(content)
 
 
-def main():
+def main() -> None:
     """Run the offline compatibility toolkit."""
     parser = argparse.ArgumentParser()
 
@@ -361,6 +411,7 @@ def main():
 
     args = parser.parse_args()
     exit_code = 0
+    result: CompatibilityRecord | CompatibilityComparison | str
 
     try:
         if args.command == "record":

@@ -1,9 +1,19 @@
 """Explicit opt-in configuration for live API testing."""
 
+from typing import TypedDict
+
 import pytest
 
 
-def pytest_addoption(parser):
+class LiveOptions(TypedDict):
+    host: str
+    port: int
+    timeout: float
+    strict: bool
+    model: str | None
+
+
+def pytest_addoption(parser: pytest.Parser) -> None:
     """Register live hardware options."""
     group = parser.getgroup("pironman-conformance")
 
@@ -42,7 +52,7 @@ def pytest_addoption(parser):
 
 
 @pytest.fixture
-def live_options(request):
+def live_options(request: pytest.FixtureRequest) -> LiveOptions:
     """Require an explicitly supplied hardware endpoint."""
     config = request.config
 
