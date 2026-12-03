@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.7.0
+
+- Add a documented inventory of 15 implemented SDK endpoints.
+- Verify endpoint declarations against SDK source routes.
+- Map existing read-only live tests to endpoint coverage.
+- Add explicit metadata and measurement payload validation.
+- Enforce independent inventory and contract coverage gates.
+- Publish machine-readable CI evidence for the new checks.
+- Preserve the existing 13-test conformance suite.
+- Keep existing runtime dependencies and SDK API unchanged.
+
 ## v0.6.0 — Engineering & Type Safety Release
 
 **Build, validate and integrate with confidence.**

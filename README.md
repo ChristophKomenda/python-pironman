@@ -380,6 +380,24 @@ test reports are welcome.
 
 See [Hardware validation](docs/hardware-validation.md).
 
+## API contract validation
+
+The v0.7.0 toolkit introduces an explicit SDK endpoint
+inventory and additional read-only payload validation.
+
+- Four implemented read endpoints.
+- Eleven implemented write endpoints.
+- Automated inventory-to-SDK consistency checks.
+- Explicit mapping to existing live conformance tests.
+- Numeric and metadata contract validation.
+- Independent coverage gates for inventory and contracts.
+
+See the [SDK endpoint inventory](conformance/ENDPOINTS.md).
+
+The inventory describes implemented SDK endpoints.
+It does not establish complete vendor API coverage.
+Live conformance remains read-only.
+
 ## Supported REST endpoints
 
 ### Read API
