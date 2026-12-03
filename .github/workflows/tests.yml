@@ -48,6 +48,30 @@ jobs:
             --cov-report=term-missing \
             --cov-fail-under=95
 
+      - name: Endpoint and contract quality gates
+        run: |
+          python -m pytest \
+            tool_tests/test_inventory.py \
+            tool_tests/test_contracts.py \
+            --cov=conformance.inventory \
+            --cov=conformance.contracts \
+            --cov-branch \
+            --cov-fail-under=95 \
+            --cov-report=term-missing \
+            --cov-report=json:contract-coverage.json \
+            --junitxml=contract-test-results.xml
+
+      - name: Upload API contract quality evidence
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: api-contract-${{ matrix.python-version }}
+          path: |
+            contract-coverage.json
+            contract-test-results.xml
+            conformance/ENDPOINTS.md
+          if-no-files-found: warn
+
       - name: Measure SDK branch coverage
         run: |
           python -m pytest tests \
