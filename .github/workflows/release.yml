@@ -40,11 +40,11 @@ jobs:
         run: ruff format --check .
 
       - name: Type checking
-        run: mypy src
+        run: mypy --no-incremental src conformance
 
       - name: Tests
         run: |
-          pytest --cov=pironman --cov-fail-under=100
+          pytest --cov=pironman --cov-branch --cov-fail-under=100
 
       - name: Conformance tool regression tests
         run: |
@@ -72,6 +72,18 @@ jobs:
           cd "$RUNNER_TEMP"
           "$PY" -c "from pironman import PironmanClient, PironmanDeviceInfo"
           "$PY" -c "from importlib.metadata import version; print(version('python-pironman'))"
+
+      - name: Validate installed wheel typing and public API
+        shell: bash
+        run: |
+          set -euo pipefail
+          PY="$RUNNER_TEMP/wheel-test/bin/python"
+          "$PY" -m pip install mypy
+          "$PY" -m pip check
+          cd "$RUNNER_TEMP"
+          "$PY" "$GITHUB_WORKSPACE/.github/scripts/validate-public-api.py"
+          cp "$GITHUB_WORKSPACE/scripts/check-consumer-types.py" .
+          "$PY" -m mypy --strict --no-incremental check-consumer-types.py
 
       - name: Upload distributions
         uses: actions/upload-artifact@v6

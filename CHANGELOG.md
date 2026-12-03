@@ -1,5 +1,89 @@
 # Changelog
 
+## v0.6.0 — Engineering & Type Safety Release
+
+**Build, validate and integrate with confidence.**
+
+Version 0.6.0 expands the typed SDK API and strengthens
+engineering quality across the SDK and conformance toolkit.
+
+### Public SDK additions
+
+- Add PironmanMeasurements for typed telemetry snapshots.
+- Add async_get_measurements() to PironmanClient.
+- Provide typed numeric, boolean and text accessors.
+- Distinguish missing fields from explicitly unavailable values.
+- Preserve unknown vendor fields and nested raw measurements.
+- Return independent copies of raw measurement payloads.
+
+### Engineering quality
+
+- Resolve all 61 initial conformance toolkit mypy findings.
+- Introduce typed conformance and compatibility reports.
+- Enforce strict typing across SDK and toolkit sources.
+- Enforce 100% SDK statement and branch coverage.
+- Validate installed-wheel consumer type contracts.
+- Preserve Python 3.12, 3.13 and 3.14 CI validation.
+- Extend release-specific quality gates.
+
+### Validation evidence
+
+| Quality validation | Result |
+| --- | --- |
+| SDK statement coverage | 100% |
+| SDK branch coverage | 100% |
+| Strict mypy | Zero errors |
+| Conformance regression tests | 134 passed |
+| Conformance reporting and CLI coverage | 97.16% |
+| Physical conformance tests | 26/26 passed |
+| Physical devices tested | Two Pironman 5 Max |
+| Device software | 1.3.21 |
+| Live typed measurement validation | Passed |
+| Installed wheel typing | Passed |
+
+Coverage figures apply to their respective measured source
+modules and do not imply absence of all software defects.
+
+### Usage
+
+    measurements = await client.async_get_measurements()
+
+    temperature = measurements.numeric("cpu_temperature")
+    enabled = measurements.boolean("fan_running")
+    available = measurements.contains("cpu_temperature")
+    raw = measurements.raw()
+
+### Compatibility
+
+- Existing public SDK signatures and exports preserved.
+- Existing raw API methods remain available.
+- No new mandatory runtime dependencies.
+- Python 3.12 or newer remains required.
+- Existing asynchronous session ownership preserved.
+- No changes to supported hardware write operations.
+- No new physical hardware model compatibility is claimed.
+
+Home Assistant Core and HACS dependency upgrades
+remain separate changes.
+
+### Hardware validation
+
+Read-only validation completed on two physical Pironman
+5 Max devices running software version 1.3.21.
+
+Both devices passed strict conformance and repeated
+typed measurement reads using a shared HTTP session.
+
+No hardware writes or production deployments were performed.
+
+### Development
+
+- SDK engineering quality and typed measurement API: #29
+
+This independently maintained project is not an official
+SunFounder or Home Assistant product.
+
+
 ## v0.5.0 — Shared Measurement Contract
 
 ### Public SDK additions
