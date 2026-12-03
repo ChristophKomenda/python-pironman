@@ -1,15 +1,56 @@
 # Changelog
 
-## 0.7.0
+## v0.7.0 — API Contract & Endpoint Coverage
 
-- Add a documented inventory of 15 implemented SDK endpoints.
-- Verify endpoint declarations against SDK source routes.
-- Map existing read-only live tests to endpoint coverage.
-- Add explicit metadata and measurement payload validation.
-- Enforce independent inventory and contract coverage gates.
-- Publish machine-readable CI evidence for the new checks.
-- Preserve the existing 13-test conformance suite.
-- Keep existing runtime dependencies and SDK API unchanged.
+**Know what is tested. Detect contract violations.
+Release with confidence.**
+
+### Added
+
+- Documented inventory of all 15 implemented SDK endpoints.
+- Automated inventory verification against SDK source routes.
+- Explicit mapping of existing live conformance tests.
+- Metadata and numeric payload contract validation.
+- Forward-compatible handling of unknown payload fields.
+- Independent inventory and contract coverage gates.
+- Machine-readable CI coverage and test evidence.
+
+### Verified release evidence
+
+| Validation | Result |
+| --- | ---: |
+| SDK statement coverage | 100% |
+| SDK branch coverage | 100% |
+| Inventory and contract combined coverage | 100% |
+| Additional automated tests | 31 passed |
+| Physical conformance | 26/26 passed |
+| Physical devices | Two Pironman 5 Max |
+| Published PyPI package validation | Passed |
+
+### Compatibility and safety
+
+- Existing SDK API and runtime dependencies preserved.
+- Existing 13-test read-only conformance suite retained.
+- Python 3.12 or newer remains required.
+- No automatic hardware writes.
+- Write endpoints are inventoried, not exercised by the live suite.
+- No complete manufacturer API coverage is claimed.
+- Additional hardware models still require physical testing.
+- Home Assistant dependency updates remain separate.
+
+### Distribution
+
+- [GitHub release](https://github.com/ChristophKomenda/python-pironman/releases/tag/v0.7.0)
+- [PyPI package](https://pypi.org/project/python-pironman/0.7.0/)
+
+### Pull requests
+
+- #32 — SDK endpoint inventory and coverage mapping.
+- #33 — Read-only API contract validation.
+- #34 — Quality gates and release preparation.
+
+No production deployments or hardware configuration
+changes were performed during release validation.
 
 ## v0.6.0 — Engineering & Type Safety Release
 

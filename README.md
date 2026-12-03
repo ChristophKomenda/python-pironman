@@ -28,13 +28,13 @@ the additional testing dependencies.
 [![License](https://img.shields.io/github/license/ChristophKomenda/python-pironman)](LICENSE)
 [![GitHub Release](https://img.shields.io/github/v/release/ChristophKomenda/python-pironman)](https://github.com/ChristophKomenda/python-pironman/releases)
 
-[![SDK Statement Coverage](https://img.shields.io/badge/v0.6.0%20SDK%20statements-100%25-brightgreen)](https://github.com/ChristophKomenda/python-pironman/releases/tag/v0.6.0)
-[![SDK Branch Coverage](https://img.shields.io/badge/v0.6.0%20SDK%20branches-100%25-brightgreen)](https://github.com/ChristophKomenda/python-pironman/releases/tag/v0.6.0)
-[![Toolkit Reporting Coverage](https://img.shields.io/badge/v0.6.0%20toolkit%20reporting%20and%20CLI-97.16%25-brightgreen)](https://github.com/ChristophKomenda/python-pironman/releases/tag/v0.6.0)
-[![Hardware Conformance](https://img.shields.io/badge/v0.6.0%20hardware%20checks-26%2F26-brightgreen)](https://github.com/ChristophKomenda/python-pironman/releases/tag/v0.6.0)
+[![SDK Statement Coverage](https://img.shields.io/badge/v0.7.0%20SDK%20statements-100%25-brightgreen)](https://github.com/ChristophKomenda/python-pironman/releases/tag/v0.7.0)
+[![SDK Branch Coverage](https://img.shields.io/badge/v0.7.0%20SDK%20branches-100%25-brightgreen)](https://github.com/ChristophKomenda/python-pironman/releases/tag/v0.7.0)
+[![Inventory and Contract Coverage](https://img.shields.io/badge/v0.7.0%20inventory%20%26%20contracts-100%25-brightgreen)](https://github.com/ChristophKomenda/python-pironman/releases/tag/v0.7.0)
+[![Hardware Conformance](https://img.shields.io/badge/v0.7.0%20hardware%20checks-26%2F26-brightgreen)](https://github.com/ChristophKomenda/python-pironman/releases/tag/v0.7.0)
 
 **Local-first · Async Python · Typed measurements ·
-Read-only API validation · Regression detection · MIT licensed**
+API contract testing · Endpoint coverage · Regression detection · MIT licensed**
 
 [Quick start](#quick-start) ·
 [Validate your API](#validate-your-api) ·
@@ -84,7 +84,44 @@ Pin versions for reproducible deployments.
 
 No cloud account or MQTT broker is required.
 
-## What's new in v0.6.0
+## What's new in v0.7.0
+
+**Know what is tested. Detect contract violations.
+Release with confidence.**
+
+The API Contract & Endpoint Coverage release extends
+the independent Pironman REST API Conformance Toolkit
+with explicit, reproducible validation of implemented
+SDK endpoints and selected payload contracts.
+
+| Your goal | What v0.7.0 provides |
+| --- | --- |
+| Understand API test scope | Inventory of 15 implemented SDK endpoints |
+| Identify malformed API data | Explicit metadata and numeric payload checks |
+| Keep test documentation accurate | Automated inventory-to-source verification |
+| Prevent quality regressions | Independent inventory and contract coverage gates |
+| Review validation evidence | Machine-readable CI reports and endpoint mappings |
+
+**Validated release results:**
+
+- 100% SDK statement coverage.
+- 100% SDK branch coverage.
+- 100% combined inventory and contract coverage.
+- 31 additional automated tests passed.
+- 26/26 published-package physical conformance checks.
+- Two physical Pironman 5 Max devices.
+
+[Explore the v0.7.0 release](https://github.com/ChristophKomenda/python-pironman/releases/tag/v0.7.0) ·
+[Inspect the endpoint inventory](conformance/ENDPOINTS.md) ·
+[Run your own validation](#validate-your-api)
+
+> [!IMPORTANT]
+> Endpoint inventory coverage describes implemented SDK
+> routes, not every route exposed by the vendor.
+> Live conformance remains read-only. Physical validation
+> of additional hardware models is still required.
+
+### Foundation introduced in v0.6.0
 
 **Turn raw hardware data into reliable application decisions.**
 
@@ -119,7 +156,7 @@ python -m pip install python-pironman
 For reproducible deployments, pin a specific version:
 
 ```bash
-python -m pip install python-pironman==0.6.0
+python -m pip install python-pironman==0.7.0
 ```
 
 ### 2. Connect
@@ -206,7 +243,7 @@ Requires Python 3.12 or newer.
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-python -m pip install "python-pironman[conformance]==0.6.0"
+python -m pip install "python-pironman[conformance]==0.7.0"
 ```
 
 No repository checkout is required.
@@ -230,6 +267,12 @@ The default REST API port is `34001`.
 The command runs 13 live API tests covering device
 metadata, measurements, configuration, capabilities,
 Ethernet identity and repeated and concurrent reads.
+
+Selected metadata and numeric payloads are also checked
+against explicit SDK-level API contracts. Unknown fields
+remain accepted for forward compatibility.
+
+[Understand the validation scope](conformance/ENDPOINTS.md).
 
 > [!NOTE]
 > The toolkit performs read-only requests.
@@ -520,7 +563,43 @@ The project combines automated regression testing,
 strict type checking, installed-package validation
 and physical hardware conformance checks.
 
-### Current release evidence — v0.6.0
+### Current release evidence — v0.7.0
+
+| Validation | Result |
+| --- | ---: |
+| SDK statement coverage | 100% |
+| SDK branch coverage | 100% |
+| Inventory and contract combined coverage | 100% |
+| New inventory and contract tests | 31 passed |
+| Inventory-to-SDK consistency | Passed |
+| Implemented SDK endpoints | 15 |
+| Read endpoints | 4 |
+| Write endpoints documented | 11 |
+| Strict mypy | Passed |
+| Installed-wheel validation | Passed |
+| Published-package physical conformance | 26/26 |
+| Physical devices tested | Two Pironman 5 Max |
+
+These results are release-specific measurements.
+
+Coverage describes execution of the measured source
+modules, not the absence of all software defects.
+
+All four implemented read endpoints have mapped live
+conformance tests. Write endpoints are inventoried
+but are not exercised by the read-only suite.
+
+Other recognized hardware models still require
+physical validation.
+
+[Release evidence](https://github.com/ChristophKomenda/python-pironman/releases/tag/v0.7.0) ·
+[Endpoint inventory](conformance/ENDPOINTS.md) ·
+[Continuous integration](https://github.com/ChristophKomenda/python-pironman/actions)
+
+<details>
+<summary>View historical v0.6.0 quality evidence</summary>
+
+### Version 0.6.0 validation
 
 | Validation | Result |
 | --- | ---: |
@@ -547,6 +626,8 @@ Other recognized models still require real-device testing.
 [Release evidence](https://github.com/ChristophKomenda/python-pironman/releases/tag/v0.6.0) ·
 [Continuous integration](https://github.com/ChristophKomenda/python-pironman/actions) ·
 [Hardware validation](docs/hardware-validation.md)
+
+</details>
 
 ### Validate your own environment
 
@@ -729,6 +810,7 @@ release notes before upgrading.
 | [Developer quick start](docs/developer-quickstart.md) | First connection, error recovery and safe application design |
 | [Live API conformance](conformance/README.md) | Validate physical devices |
 | [Vendor compatibility](conformance/COMPATIBILITY.md) | Compare software releases and detect regressions |
+| [Endpoint inventory](conformance/ENDPOINTS.md) | Inspect implemented SDK routes and live test mappings |
 | [Architecture](docs/architecture.md) | Understand the SDK design |
 | [Device identity](docs/device-identity.md) | Identity and capability handling |
 | [Write API](docs/write-api.md) | Hardware control methods |
@@ -872,6 +954,18 @@ python -m pytest tool_tests/ \
     --cov=conformance.report \
     --cov=conformance.compatibility \
     --cov=conformance.cli \
+    --cov-report=term-missing \
+    --cov-fail-under=95
+```
+
+Run the inventory and contract quality gate:
+
+```bash
+python -m pytest tool_tests/test_inventory.py \
+    tool_tests/test_contracts.py \
+    --cov=conformance.inventory \
+    --cov=conformance.contracts \
+    --cov-branch \
     --cov-report=term-missing \
     --cov-fail-under=95
 ```
