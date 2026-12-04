@@ -50,6 +50,31 @@ test = [
 Repository = "https://github.com/ChristophKomenda/python-pironman"
 Issues = "https://github.com/ChristophKomenda/python-pironman/issues"
 
+[tool.hatch.build.targets.sdist]
+include = [
+    "/src",
+    "/conformance",
+    "/tests",
+    "/tool_tests",
+    "/scripts",
+    "/docs",
+    "/LICENSE",
+    "/README.md",
+    "/CHANGELOG.md",
+    "/CONTRIBUTING.md",
+    "/SECURITY.md",
+    "/pyproject.toml",
+]
+exclude = [
+    "**/__pycache__",
+    "**/*.pyc",
+    "**/.env",
+    "**/.venv",
+    "**/.security-venv",
+    "**/.runtime-sbom-venv",
+    "**/.hypothesis",
+]
+
 [tool.hatch.build.targets.wheel]
 packages = ["src/pironman", "conformance"]
 
