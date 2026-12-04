@@ -32,8 +32,10 @@ jobs:
 
       - name: Install development dependencies
         run: |
-          python -m pip install --upgrade pip
-          python -m pip install -e ".[test,conformance]"
+          python -m pip install --require-hashes --only-binary=:all: \
+            -r "requirements/ci/locks/release-py3.13.txt"
+          python -m pip install --no-deps --no-build-isolation .
+          python -m pip check
 
       - name: Lint
         run: ruff check .
@@ -58,7 +60,7 @@ jobs:
             --cov-fail-under=95
 
       - name: Build distribution
-        run: python -m build
+        run: python -m build --no-isolation
 
       - name: Validate distribution security
         run: python scripts/validate-distribution-security.py dist
@@ -67,13 +69,17 @@ jobs:
         run: twine check dist/*
 
       - name: Validate optional CLI installation
+        env:
+          PIRONMAN_CI_LOCK_DIR: ${{ github.workspace }}/requirements/ci/locks
         run: bash scripts/validate-wheel.sh dist/*.whl
 
       - name: Test installed wheel
         run: |
           python -m venv "$RUNNER_TEMP/wheel-test"
           PY="$RUNNER_TEMP/wheel-test/bin/python"
-          "$PY" -m pip install dist/*.whl
+          "$PY" -m pip install --require-hashes --only-binary=:all: \
+            -r requirements/ci/locks/runtime-py3.13.txt
+          "$PY" -m pip install --no-deps dist/*.whl
           cd "$RUNNER_TEMP"
           "$PY" -c "from pironman import PironmanClient, PironmanDeviceInfo"
           "$PY" -c "from importlib.metadata import version; print(version('python-pironman'))"
@@ -83,7 +89,8 @@ jobs:
         run: |
           set -euo pipefail
           PY="$RUNNER_TEMP/wheel-test/bin/python"
-          "$PY" -m pip install mypy
+          "$PY" -m pip install --require-hashes --only-binary=:all: \
+            -r "requirements/ci/locks/consumer-py3.13.txt"
           "$PY" -m pip check
           cd "$RUNNER_TEMP"
           "$PY" "$GITHUB_WORKSPACE/.github/scripts/validate-public-api.py"
@@ -95,12 +102,14 @@ jobs:
         run: |
           set -euo pipefail
 
-          python -m pip install cyclonedx-bom==7.5.0
+          cyclonedx-py --version
 
           python -m venv "$RUNNER_TEMP/sbom-runtime"
           PY="$RUNNER_TEMP/sbom-runtime/bin/python"
 
-          "$PY" -m pip install dist/*.whl
+          "$PY" -m pip install --require-hashes --only-binary=:all: \
+            -r requirements/ci/locks/runtime-py3.13.txt
+          "$PY" -m pip install --no-deps dist/*.whl
           "$PY" -m pip check
 
           mkdir -p release-evidence

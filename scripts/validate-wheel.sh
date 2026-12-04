@@ -11,7 +11,16 @@ python -m venv "$WORK/venv"
 PY="$WORK/venv/bin/python"
 BIN="$WORK/venv/bin"
 
-"$PY" -m pip install "$WHEEL"
+if [ -n "${PIRONMAN_CI_LOCK_DIR:-}" ]; then
+    VERSION=$("$PY" -c 'import sys; print(f"{sys.version_info.major}.{sys.version_info.minor}")')
+
+    "$PY" -m pip install --require-hashes --only-binary=:all: \
+        -r "$PIRONMAN_CI_LOCK_DIR/runtime-py$VERSION.txt"
+
+    "$PY" -m pip install --no-deps "$WHEEL"
+else
+    "$PY" -m pip install "$WHEEL"
+fi
 
 (
     cd "$WORK"
@@ -44,7 +53,12 @@ PY
     "$BIN/pironman-compatibility" --help
 )
 
-"$PY" -m pip install "$WHEEL[conformance]"
+if [ -n "${PIRONMAN_CI_LOCK_DIR:-}" ]; then
+    "$PY" -m pip install --require-hashes --only-binary=:all: \
+        -r "$PIRONMAN_CI_LOCK_DIR/conformance-py$VERSION.txt"
+else
+    "$PY" -m pip install "$WHEEL[conformance]"
+fi
 
 (
     cd "$WORK"
