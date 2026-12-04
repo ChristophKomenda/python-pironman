@@ -87,11 +87,92 @@ jobs:
           cp "$GITHUB_WORKSPACE/scripts/check-consumer-types.py" .
           "$PY" -m mypy --strict --no-incremental check-consumer-types.py
 
+      - name: Generate runtime SBOM
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          python -m pip install cyclonedx-bom==7.5.0
+
+          python -m venv "$RUNNER_TEMP/sbom-runtime"
+          PY="$RUNNER_TEMP/sbom-runtime/bin/python"
+
+          "$PY" -m pip install dist/*.whl
+          "$PY" -m pip check
+
+          mkdir -p release-evidence
+
+          cyclonedx-py environment "$PY" \
+            --pyproject pyproject.toml \
+            --spec-version 1.6 \
+            --output-format JSON \
+            --output-reproducible \
+            --output-file release-evidence/runtime-sbom.json
+
+          "$PY" -m pip freeze \
+            > release-evidence/runtime-dependencies.txt
+
+      - name: Generate distribution checksums
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          mkdir -p release-evidence
+
+          (
+            cd dist
+            sha256sum -- *.whl *.tar.gz
+          ) > release-evidence/SHA256SUMS
+
+          (
+            cd dist
+            sha256sum -c ../release-evidence/SHA256SUMS
+          )
+
+      - name: Generate release metadata
+        shell: bash
+        run: |
+          python - <<'PYTHON'
+          import json
+          import os
+          import tomllib
+          from pathlib import Path
+
+          project = tomllib.loads(
+              Path("pyproject.toml").read_text()
+          )["project"]
+
+          evidence = {
+              "package": project["name"],
+              "version": project["version"],
+              "repository": os.environ["GITHUB_REPOSITORY"],
+              "commit": os.environ["GITHUB_SHA"],
+              "workflow": os.environ["GITHUB_WORKFLOW"],
+              "run_id": os.environ["GITHUB_RUN_ID"],
+              "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+              "distributions": sorted(
+                  p.name for p in Path("dist").iterdir()
+                  if p.is_file()
+              ),
+          }
+
+          Path("release-evidence/build-metadata.json").write_text(
+              json.dumps(evidence, indent=2) + "\n"
+          )
+          PYTHON
+
       - name: Upload distributions
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: python-distributions
           path: dist/
+          if-no-files-found: error
+
+      - name: Upload release evidence
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: python-release-evidence
+          path: release-evidence/
           if-no-files-found: error
 
   publish:
@@ -113,5 +194,20 @@ jobs:
           name: python-distributions
           path: dist/
 
+      - name: Download release evidence
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        with:
+          name: python-release-evidence
+          path: release-evidence/
+
+      - name: Verify distribution integrity
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd dist
+          sha256sum -c ../release-evidence/SHA256SUMS
+
       - name: Publish to PyPI
         uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # release/v1
+        with:
+          attestations: true
