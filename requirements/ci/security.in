@@ -1,0 +1,5 @@
+# CI dependency input. Not runtime metadata.
+build
+hatchling
+pip-audit
+twine

@@ -1,0 +1,4 @@
+# CI dependency input. Not runtime metadata.
+aiohttp>=3.10,<4
+mypy
+yarl>=1.12,<2
