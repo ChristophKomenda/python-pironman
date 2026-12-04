@@ -2,6 +2,19 @@
 
 ## Reporting vulnerabilities
 
+Report suspected vulnerabilities through
+[GitHub private vulnerability reporting](https://github.com/ChristophKomenda/python-pironman/security/advisories/new).
+
+Please allow the maintainer to investigate and coordinate
+remediation before publicly disclosing vulnerability details.
+
+The project follows a coordinated vulnerability disclosure
+approach. Reports are reviewed on a best-effort basis.
+
+Security advisories will be published when appropriate.
+No fixed response or remediation timeframe is guaranteed.
+
+
 Please use GitHub private vulnerability reporting
 when enabled for this repository.
 
