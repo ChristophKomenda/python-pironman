@@ -1,0 +1,16 @@
+# CI dependency input. Not runtime metadata.
+aiohttp>=3.10,<4
+build
+coverage>=7.10.6,<8
+cyclonedx-bom==7.5.0
+hatchling
+hypothesis>=6,<7
+mypy
+pytest
+pytest-asyncio
+pytest-asyncio>=1.0,<2
+pytest-cov>=7.0,<8
+pytest>=8.4,<10
+ruff
+twine
+yarl>=1.12,<2
