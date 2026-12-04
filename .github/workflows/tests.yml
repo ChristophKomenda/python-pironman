@@ -12,6 +12,7 @@ jobs:
     runs-on: ubuntu-latest
 
     strategy:
+      fail-fast: false
       matrix:
         python-version: ["3.12", "3.13", "3.14"]
 
@@ -28,7 +29,7 @@ jobs:
         run: |
           python -m pip install --require-hashes --only-binary=:all: \
             -r "requirements/ci/locks/development-py${{ matrix.python-version }}.txt"
-          python -m pip install --no-deps --no-build-isolation -e .
+          python -m pip install --no-deps --no-build-isolation .
           python -m pip check
 
       - name: Lint
