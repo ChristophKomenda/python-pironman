@@ -1,5 +1,108 @@
 # Changelog
 
+## v0.8.0 — Security & Supply Chain Hardening
+
+**Build. Validate. Secure. Ship with confidence.**
+
+This release strengthens the software supply chain,
+security testing, distribution integrity and repository
+governance of the Pironman SDK and conformance toolkit.
+
+### Supply chain security
+
+- Pin remote GitHub Actions to immutable commit hashes.
+- Enforce least-privilege workflow permissions.
+- Add Dependabot dependency monitoring.
+- Integrate 18 hash-verified Python dependency lockfiles.
+- Validate Python 3.12, 3.13 and 3.14 environments.
+- Require SHA-256 verification for locked dependencies.
+- Disable dynamic build dependency resolution in CI.
+
+### Security testing
+
+- Add Hypothesis-based property testing.
+- Expand API security regression tests.
+- Validate malformed responses and endpoint restrictions.
+- Add CodeQL static security analysis.
+- Integrate automated OpenSSF Scorecard assessments.
+- Preserve SDK statement and branch coverage gates.
+
+### Distribution and release integrity
+
+- Define explicit source distribution boundaries.
+- Validate wheel and source archive contents.
+- Reject unsafe archive paths and unwanted local artifacts.
+- Generate CycloneDX runtime software bills of materials.
+- Generate and verify SHA-256 distribution checksums.
+- Record machine-readable release build metadata.
+- Configure PyPI Trusted Publishing and attestations.
+
+### Repository security and governance
+
+- Enable secret scanning and push protection.
+- Enable Dependabot security updates.
+- Protect the main branch with seven required CI checks.
+- Restrict PyPI deployments to the main branch.
+- Document the SDK threat model and security boundaries.
+- Enable private vulnerability reporting.
+- Document coordinated vulnerability disclosure.
+
+### Security assessment baseline
+
+| Assessment | Result |
+| --- | ---: |
+| Initial OpenSSF Scorecard | 5.6/10 |
+| OpenSSF assessment after hardening | 6.4/10 |
+| Security policy assessment | 10/10 |
+| Workflow token permissions | 10/10 |
+| Dangerous workflow assessment | 10/10 |
+| Pinned dependencies assessment | 7/10 |
+| Open CodeQL alerts at initial scan | 0 |
+| Validated dependency lockfiles | 18 |
+| Pinned dependency entries | 690 |
+| SHA-256 hash entries | 20,172 |
+
+The OpenSSF assessment dated December 4, 2026,
+covers commit `0596cb2a8cb41018a53a37546fae6bddd1e9f615`.
+
+Branch protection is active but could not be evaluated
+by that Scorecard run due to token permissions.
+
+These results are engineering evidence, not a security
+certification or a guarantee of vulnerability-free software.
+
+### Compatibility
+
+- Existing SDK public API preserved.
+- No new mandatory runtime dependencies.
+- Existing runtime dependency ranges preserved.
+- Python 3.12 or newer remains required.
+- No new hardware compatibility claims.
+- Home Assistant dependency updates remain separate.
+- No automatic hardware writes or production deployments.
+
+### Remaining security boundaries
+
+- Lockfile generator bootstrap hardening remains planned.
+- Independent documentation tooling remains a trust boundary.
+- The local vendor REST API uses unencrypted HTTP.
+- Hash verification does not establish dependency safety.
+- Independent code review and recognized fuzzing
+  infrastructure remain future improvements.
+
+### Pull requests
+
+- #36 — CI supply chain hardening.
+- #42 — Release integrity and SBOM evidence.
+- #43 — API security regression and property-based tests.
+- #44 — Threat model and security evidence.
+- #45 — CodeQL and OpenSSF Scorecard.
+- #46 — Coordinated vulnerability disclosure.
+- #47 — Distribution security boundaries.
+- #48 — Hash-verified dependency lockfile generation.
+- #49 — Hash-verified CI and release dependencies.
+
+
 ## v0.7.0 — API Contract & Endpoint Coverage
 
 **Know what is tested. Detect contract violations.
