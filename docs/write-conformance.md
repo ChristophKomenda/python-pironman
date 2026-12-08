@@ -51,3 +51,34 @@ rather than accepted as untrusted user assertions.
 
 Live write coverage, rollback and physical compatibility must
 not be claimed until independently validated.
+
+## Transaction engine foundation
+
+The transport-independent transaction engine introduces:
+
+- Exclusive recovery journal creation.
+- Versioned recovery records.
+- Restricted recovery file permissions.
+- File and directory synchronization on Linux.
+- Strict configuration readback comparison.
+- Conditional restoration of the original setting.
+- Explicit recovery-required outcomes.
+- Retention of recovery evidence after cancellation.
+- Protection against overwriting an unexpected setting.
+
+The current engine is tested using simulated devices only.
+
+Production execution is not enabled. The caller must
+establish device identity, endpoint-specific validation
+and exclusive hardware access.
+
+A persistent journal blocks reuse of the same journal path
+until recovery has been resolved. It is not a distributed
+device lock.
+
+An interrupted transaction may leave a changed setting.
+Automated recovery after process restart is not implemented
+yet.
+
+Recovery records can contain device identifiers and settings.
+Keep them in a private directory and do not publish them.
