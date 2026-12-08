@@ -334,3 +334,22 @@ Current limitations:
 
 These limitations must be addressed before general-purpose
 live recovery is enabled.
+
+## Conservative handling of unconfirmed writes
+
+A write without the expected target readback now
+retains its recovery journal.
+
+An acknowledged request may still be pending at the
+vendor. The transaction must not attempt additional
+writes or discard recovery evidence in this situation.
+
+The configuration guard foundation supports strict
+comparison of nested configuration snapshots and
+identifies unexpected changed, added or removed fields.
+
+It is not yet a complete integration into the live
+transaction and recovery lifecycle.
+
+Remaining acceptance criteria are documented in
+`v1.0.0-release-readiness.md`.

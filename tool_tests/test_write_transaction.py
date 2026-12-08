@@ -208,9 +208,10 @@ async def test_ignored_write_is_not_success(
 
     journal = RecoveryJournal(tmp_path / "recovery.json")
 
-    assert await run(device, journal) is TransactionStatus.FAILED_RESTORED
+    assert await run(device, journal) is TransactionStatus.RECOVERY_REQUIRED
     assert device.value == 25
-    assert not journal.path.exists()
+    assert device.writes == [50]
+    assert journal.path.exists()
 
 
 @pytest.mark.asyncio
