@@ -7,6 +7,7 @@ from dataclasses import dataclass
 from enum import StrEnum
 from pathlib import Path
 
+from conformance.write_contracts import validate_write_value
 from conformance.write_policy import (
     WriteAuthorization,
     authorize_write,
@@ -135,10 +136,10 @@ async def execute_transaction(
 
     Cancellation leaves the recovery record intact.
     """
-    validate_setting(target)
+    validate_write_value(endpoint, target)
 
     original = await read()
-    validate_setting(original)
+    validate_write_value(endpoint, original)
 
     # Check all prerequisites before persisting a journal.
     # No hardware writes are allowed at this stage.
@@ -173,9 +174,14 @@ async def execute_transaction(
         write_verified = same_setting(await read(), target)
 
     except Exception:
-        # A failed request may still have changed the device.
-        # Inspect actual state instead of blindly retrying.
-        write_verified = False
+        # A timed-out request may still be pending at the vendor.
+        # Do not attempt another write or clear recovery evidence.
+        return TransactionResult(
+            endpoint,
+            TransactionStatus.RECOVERY_REQUIRED,
+            False,
+            False,
+        )
 
     try:
         current = await read()

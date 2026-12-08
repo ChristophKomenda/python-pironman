@@ -127,10 +127,10 @@ async def test_ambiguous_write_failure(tmp_path: Path) -> None:
 
     journal = RecoveryJournal(tmp_path / "recovery.json")
 
-    assert await run(device, journal) is TransactionStatus.FAILED_RESTORED
-    assert device.value == 25
-    assert device.writes == [50, 25]
-    assert not journal.path.exists()
+    assert await run(device, journal) is TransactionStatus.RECOVERY_REQUIRED
+    assert device.value == 50
+    assert device.writes == [50]
+    assert journal.path.exists()
 
 
 @pytest.mark.asyncio

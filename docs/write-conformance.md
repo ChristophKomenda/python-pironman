@@ -82,3 +82,35 @@ yet.
 
 Recovery records can contain device identifiers and settings.
 Keep them in a private directory and do not publish them.
+
+## Persistent recovery foundation
+
+The recovery engine validates versioned recovery records,
+endpoint-specific configuration values, file ownership,
+restricted file permissions and device identity.
+
+An ambiguous write failure retains the recovery journal.
+It must not trigger an automatic retry or rollback while
+the original vendor request may still be pending.
+
+Recovery requires explicit authorization and independently
+established evidence of exclusive device access and resolved
+pending requests.
+
+The engine refuses to overwrite an unexpected setting.
+Recovery evidence remains available after failed verification
+or cancellation.
+
+The recovery directory must be private and trusted.
+Record validation is structural, not cryptographic
+authentication or tamper protection.
+
+The current implementation uses Linux filesystem primitives
+and simulated hardware. The evidence prerequisites are caller
+contracts, not independently enforced distributed locks.
+
+Do not expose recovery through a live hardware CLI until
+these prerequisites have been implemented and validated.
+
+Same-value fan mode writes remain the only permitted fan
+mode operation.
