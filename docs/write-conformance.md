@@ -236,3 +236,60 @@ physical change in cooling behavior.
 Do not use the experimental executor against production
 hardware until the remaining execution prerequisites
 and physical validation have been completed.
+
+## Write conformance planning CLI
+
+The separate command `pironman-write-conformance`
+provides read-only planning for future write validation.
+
+Example:
+
+```bash
+pironman-write-conformance \
+    --host 192.0.2.10 \
+    --expected-identity 00:11:22:33:44:55 \
+    --profile write-full \
+    --state-directory "$HOME/.pironman-write-state" \
+    --output write-plan.json
+```
+
+Replace the example host and Ethernet identity with
+the independently established device information.
+
+All planning is read-only, even without --dry-run.
+There is no live write authorization flag.
+
+The planner checks:
+
+- Device identity candidate.
+- Normalized hardware model and vendor version.
+- Advertised endpoint capabilities.
+- Current configuration value contracts.
+- Existing device recovery journals.
+- Identity and metadata consistency.
+
+The report excludes raw configuration values,
+device identity and network addresses.
+
+Report schema version 1 records endpoint eligibility,
+blocked operations, excluded operations and recovery
+status. Reports are created with restricted permissions
+and existing files are never overwritten.
+
+Exit codes:
+
+- 0: planning completed without blocked operations.
+- 1: one or more operations blocked.
+- 2: invalid command-line arguments.
+- 3: planning or report creation failed.
+- 130: interrupted.
+
+Eligibility is not successful write conformance.
+A plan does not establish external exclusive access,
+synchronous vendor completion or physical behavior.
+
+The command currently uses Linux filesystem locks.
+All cooperating clients must share the same private
+state directory.
+
+Existing read-only conformance behavior is unchanged.
