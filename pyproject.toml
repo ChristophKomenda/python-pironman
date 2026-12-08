@@ -25,6 +25,7 @@ classifiers = [
 
 [project.scripts]
 pironman-conformance = "conformance.cli:main"
+pironman-write-conformance = "conformance.write_cli:main"
 pironman-report = "conformance.report:main"
 pironman-compatibility = "conformance.compatibility:main"
 
