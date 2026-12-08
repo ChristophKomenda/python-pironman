@@ -1,5 +1,100 @@
 # Changelog
 
+## v1.0.0 — Stable SDK & API Conformance Toolkit
+
+**Build. Validate. Secure. Ship with confidence.**
+
+The first stable major release establishes a public
+Python SDK compatibility baseline and expands the
+API conformance toolkit with read-only write planning
+and offline compatibility reporting.
+
+### Stable SDK
+
+- Preserve the existing asynchronous Python SDK API.
+- Typed device metadata and hardware measurements.
+- Four implemented GET endpoints.
+- Eleven implemented POST endpoints.
+- Explicit hardware controls with argument validation.
+- Existing runtime dependencies preserved.
+- Python 3.12 or newer remains required.
+
+### API conformance toolkit
+
+- Installable read-only API validation.
+- Hardware- and version-specific configuration profiles.
+- Explicit write endpoint configuration contracts.
+- Safe and extended write planning profiles.
+- Structured, redacted JSON reports.
+- Offline write planning compatibility comparisons.
+- Endpoint-level planning regression detection.
+- Five installable CLI commands.
+
+### Experimental write conformance
+
+- Explicit write authorization policy.
+- Transactional write and restoration architecture.
+- Persistent recovery evidence.
+- Device-specific local process locking.
+- Typed SDK write dispatch.
+- Device-bound recovery orchestration.
+- Conservative ambiguous-write handling.
+- Configuration side-effect detection foundation.
+
+Experimental execution and recovery modules are not
+covered by the stable public API compatibility promise.
+
+The public write planning command remains read-only.
+No automated live write conformance CLI is enabled.
+
+### Physical development evidence
+
+Two physical Pironman 5 Max devices running vendor
+software version 1.3.21 were inspected.
+
+| Validation | Result |
+| --- | ---: |
+| Physical devices | 2 |
+| Successful dry-run profiles | 4/4 |
+| Endpoint planning entries | 44 |
+| Unique device/endpoint combinations | 22 |
+| Failed planning checks | 0 |
+| Physical writes during dry-run | 0 |
+
+Planning eligibility is not successful live write
+conformance or verified physical restoration.
+
+### Release engineering
+
+- Strict type checking and formatting.
+- SDK statement and branch coverage gates.
+- Toolkit regression testing.
+- Distribution security validation.
+- Installed-wheel compatibility checks.
+- Hash-verified CI dependencies.
+- Runtime software bill of materials.
+- SHA-256 distribution integrity checks.
+- PyPI Trusted Publishing and attestations.
+
+### Compatibility boundaries
+
+- Stable SDK public interfaces are documented.
+- Experimental toolkit internals may change.
+- Additional hardware models require separate validation.
+- Vendor request completion semantics remain unresolved.
+- Version-bound recovery records remain future work.
+- Complete runtime configuration guard integration
+  remains future work.
+- General-purpose automated hardware write testing
+  is not enabled.
+
+No new hardware certification is claimed.
+No automatic production deployment is performed.
+
+### Development
+
+Consolidated release-readiness pull request: #60.
+
 ## v0.8.0 — Security & Supply Chain Hardening
 
 **Build. Validate. Secure. Ship with confidence.**
