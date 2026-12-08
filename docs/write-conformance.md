@@ -1,0 +1,53 @@
+# Write Conformance
+
+Write conformance is an optional extension to the existing
+read-only API validation toolkit.
+
+## Safety principles
+
+- Read-only remains the default.
+- All hardware writes require explicit authorization.
+- Dry-run mode never permits hardware writes.
+- Unknown capabilities must prevent execution.
+- A verified recovery snapshot is required.
+- Fan mode changes are prohibited.
+- Shutdown, reboot and destructive operations are excluded.
+- Ambiguous write failures must not trigger blind retries.
+
+## Profiles
+
+| Profile | Scope |
+| --- | --- |
+| read-only | No hardware writes |
+| write-safe | Reversible peripheral configuration |
+| write-full | Safe operations and same-value fan mode |
+
+## Transaction lifecycle
+
+The planned execution engine must implement:
+
+1. Verify device identity and capability.
+2. Acquire exclusive test access where possible.
+3. Persist and verify the original configuration.
+4. Validate the proposed operation.
+5. Execute the authorized write.
+6. Verify configuration readback.
+7. Restore the original configuration.
+8. Verify restoration.
+9. Record the outcome and recovery status.
+
+If restoration fails, further tests must stop.
+Recovery information must be retained.
+
+## Implementation status
+
+The policy foundation classifies all eleven implemented SDK
+write endpoints.
+
+It performs no network I/O and does not execute hardware writes.
+Authorization checks are not yet integrated with a live executor.
+Capability and snapshot evidence must be verified by that executor
+rather than accepted as untrusted user assertions.
+
+Live write coverage, rollback and physical compatibility must
+not be claimed until independently validated.
