@@ -77,3 +77,38 @@ These results demonstrate API communication and configuration
 readback, not exhaustive validation of every possible setting.
 
 No reboot, shutdown or destructive system operations were tested.
+
+## Physical write planning validation
+
+Development validation on 2026-12-09.
+
+Two physical Pironman 5 Max devices running vendor
+software version 1.3.21 were inspected using the
+experimental read-only write conformance planner.
+
+| Device | Profile | Eligible | Excluded | Blocked |
+| --- | --- | ---: | ---: | ---: |
+| Device A | write-safe | 10 | 1 | 0 |
+| Device A | write-full | 11 | 0 | 0 |
+| Device B | write-safe | 10 | 1 | 0 |
+| Device B | write-full | 11 | 0 | 0 |
+
+Results:
+
+- Four successful planning profiles.
+- Forty-four endpoint planning entries.
+- Twenty-two unique device and endpoint combinations.
+- Two distinct API-provided Ethernet identity candidates.
+- Normalized hardware model detection succeeded.
+- Required capabilities and configuration contracts passed.
+- No pending recovery journals were reported.
+- Four structured schema-version-one reports retained locally.
+- Zero physical hardware writes.
+
+This evidence describes development-stage dry-run
+eligibility. It is not published-package validation,
+live write conformance, physical actuation validation
+or proof of successful transactional restoration.
+
+Device identities and raw configuration values are
+not included in the published evidence summary.

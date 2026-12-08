@@ -293,3 +293,44 @@ All cooperating clients must share the same private
 state directory.
 
 Existing read-only conformance behavior is unchanged.
+
+## Device-bound recovery orchestration
+
+The experimental recovery orchestration layer connects
+persistent recovery records with the same local device
+lock used by transactional write execution.
+
+Read-only recovery inspection distinguishes:
+
+- No pending recovery.
+- Original configuration value observed.
+- Test target configuration value observed.
+- Unexpected configuration state.
+
+Inspection never removes a recovery journal, including
+when the original value is observed.
+
+An original value observed during inspection does not
+prove that an earlier vendor request cannot still
+complete later.
+
+Recovery execution requires explicit authorization,
+verified device identity, a supported hardware profile,
+exclusive external access and independently established
+vendor request completion.
+
+The experimental executor remains unavailable through
+the public live CLI.
+
+Current limitations:
+
+- External exclusivity remains a caller prerequisite.
+- Vendor request completion semantics remain unverified.
+- Identity candidates are not cryptographically authenticated.
+- Recovery records do not yet bind the original transaction
+  to a specific vendor software version.
+- Cross-field configuration side effects require validation.
+- Device locking coordinates local cooperating clients only.
+
+These limitations must be addressed before general-purpose
+live recovery is enabled.
