@@ -114,3 +114,38 @@ these prerequisites have been implemented and validated.
 
 Same-value fan mode writes remain the only permitted fan
 mode operation.
+
+## Hardware adapter foundation
+
+The adapter maps all eleven write endpoints to their
+existing typed SDK methods.
+
+Configuration paths and peripheral names are explicit
+bindings. They must be established through vendor
+documentation and read-only physical inspection.
+
+The adapter verifies:
+
+- Expected device identity candidate.
+- Expected normalized hardware model.
+- Expected vendor software version.
+- Explicit peripheral support.
+- Configuration structure and endpoint value contracts.
+- Identity and compatibility before and after readback.
+
+No configuration values are silently coerced.
+
+Unknown mappings and unsupported hardware must fail closed.
+
+The current adapter only exposes validated configuration
+reads. No hardware write executor is enabled.
+
+The Ethernet identity candidate is not cryptographic
+authentication. The vendor API must remain on an authorized,
+trusted network.
+
+Test mappings are simulated examples, not confirmed vendor
+configuration paths.
+
+Physical mapping verification, exclusive device locking
+and transactional SDK write dispatch remain pending.
