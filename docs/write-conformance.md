@@ -194,3 +194,45 @@ and vendor software version 1.3.21.
 
 Unknown models and software versions are rejected.
 Additional hardware models require separate evidence.
+
+## Experimental transactional SDK execution
+
+The experimental execution layer connects the existing
+hardware profiles, safety policy and transaction engine
+to all eleven typed SDK write methods.
+
+It introduces:
+
+- Device-specific local Linux process locks.
+- Stable recovery journal paths.
+- Private state directory and lock file checks.
+- Blocking of new writes while recovery remains pending.
+- Hardware profile and identity verification.
+- Typed SDK write dispatch.
+- Transactional restoration and readback verification.
+
+All execution tests use mocked SDK clients.
+
+The local lock coordinates cooperating processes using
+the same trusted state directory and canonical device
+identity. It does not coordinate remote hosts,
+Home Assistant or the vendor web interface.
+
+External exclusivity and synchronous vendor completion
+remain explicitly required caller contracts.
+
+These contracts are not established by setting a
+boolean argument. They require independent evidence.
+
+The experimental executor is not wired into the live CLI.
+
+Recovery after ambiguous failures must not proceed
+until pending vendor requests have been resolved.
+
+A successful same-value fan write demonstrates API
+acceptance and configuration consistency, not a
+physical change in cooling behavior.
+
+Do not use the experimental executor against production
+hardware until the remaining execution prerequisites
+and physical validation have been completed.
