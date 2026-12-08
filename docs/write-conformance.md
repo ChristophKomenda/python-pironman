@@ -149,3 +149,48 @@ configuration paths.
 
 Physical mapping verification, exclusive device locking
 and transactional SDK write dispatch remain pending.
+
+## Pironman 5 Max profile: vendor software 1.3.21
+
+Read-only inspection of two physical Pironman devices
+established the following configuration schema.
+
+Both devices reported vendor software version 1.3.21.
+
+| Endpoint | Configuration path | Required peripheral |
+| --- | --- | --- |
+| set-fan-mode | system.gpio_fan_mode | gpio_fan_mode |
+| set-fan-led | system.gpio_fan_led | gpio_fan_led |
+| set-rgb-enable | system.rgb_enable | ws2812 |
+| set-rgb-color | system.rgb_color | ws2812 |
+| set-rgb-brightness | system.rgb_brightness | ws2812 |
+| set-rgb-style | system.rgb_style | ws2812 |
+| set-rgb-speed | system.rgb_speed | ws2812 |
+| set-oled-enable | system.oled_enable | oled |
+| set-oled-rotation | system.oled_rotation | oled |
+| set-oled-pages | system.oled_pages | oled |
+| set-oled-sleep-timeout | system.oled_sleep_timeout | oled_sleep |
+
+Evidence scope:
+
+- Two physical devices inspected.
+- All eleven configuration fields observed.
+- All five required peripheral names observed.
+- Identical relevant field types on both devices.
+- GET requests only.
+- No physical configuration changes.
+- No raw configuration values published.
+
+The raw model field was unavailable.
+SDK-normalized model detection must be verified
+separately before enabling live writes.
+
+The physical inspection establishes configuration
+structure and advertised capabilities, not successful
+write execution or restoration.
+
+The profile is explicitly restricted to model max
+and vendor software version 1.3.21.
+
+Unknown models and software versions are rejected.
+Additional hardware models require separate evidence.
