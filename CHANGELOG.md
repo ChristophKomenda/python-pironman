@@ -1,5 +1,58 @@
 # Changelog
 
+## v1.0.1 — Reliability & Compatibility
+
+This maintenance release strengthens hardware model
+recognition and hardware profile isolation.
+
+### Fixed
+
+- Reject contradictory explicit hardware model metadata.
+- Reject unknown explicit model identifiers instead of
+  falling back to a known display name.
+- Prevent ambiguous metadata from resolving an existing
+  hardware write profile.
+- Preserve recognition of consistent legacy metadata.
+- Preserve explicit manual model selection.
+
+### Compatibility
+
+- Existing public SDK signatures and exports preserved.
+- Existing dataclass structures preserved.
+- Existing CLI entry points preserved.
+- Existing runtime dependencies preserved.
+- Python 3.12 or newer remains required.
+- Ambiguous or unknown model metadata may now resolve
+  to an unknown model rather than a known model.
+
+### Validation of the patch candidate
+
+| Validation | Result |
+| --- | ---: |
+| Pre-patch baseline regression tests | 682/682 |
+| Hardening PR GitHub checks | 14/14 |
+| SDK branch coverage gate | 100% |
+| Physical Max devices | 2 |
+| Device and SDK combinations | 6/6 |
+| Native HA 2026.11.1 test suites | 8/8 |
+| HA 2026.12.0 import and configuration checks | Passed |
+| Public API snapshot comparison | Passed |
+
+Physical read-only validation compared SDK v0.8.0,
+v1.0.0 and the patch candidate.
+
+Home Assistant validation used isolated environments.
+Full native runtime regression was performed on
+Home Assistant 2026.11.1.
+
+No new hardware support or physical write conformance
+is claimed. No production deployment was performed.
+
+### Development
+
+- #61 — Hardware metadata hardening and profile isolation.
+
+
 ## v1.0.0 — Stable SDK & API Conformance Toolkit
 
 **Build. Validate. Secure. Ship with confidence.**
