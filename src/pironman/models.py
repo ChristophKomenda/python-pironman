@@ -35,20 +35,42 @@ def normalize_model(value: object) -> str | None:
 
 
 def detect_model(info: Mapping[str, object] | None) -> str | None:
-    """Detect from explicit API metadata, returning None when ambiguous.
+    """Detect models from consistent explicit API metadata.
 
-    A vendor-supplied generic `name=Pironman 5` is NOT sufficient evidence
-    for the base model: older firmware may report that for every variant.
+    Conflicting model identifiers and unknown non-empty explicit
+    identifiers are rejected rather than silently selecting a model.
+
+    Generic device names are not sufficient model evidence.
     """
     if not isinstance(info, Mapping):
         return None
+
+    candidates: set[str] = set()
+
     for key in ("id", "variant", "model_id", "product_id", "product", "model"):
-        result = normalize_model(info.get(key))
-        if result is not None:
-            return result
-    name = info.get("name")
-    result = normalize_model(name)
-    return result if result != "base" else None
+        value = info.get(key)
+        if value is None:
+            continue
+
+        if isinstance(value, str) and not value.strip():
+            continue
+
+        result = normalize_model(value)
+
+        if result is None:
+            return None
+
+        candidates.add(result)
+
+    name = normalize_model(info.get("name"))
+
+    if name is not None and name != "base":
+        candidates.add(name)
+
+    if len(candidates) != 1:
+        return None
+
+    return next(iter(candidates))
 
 
 def resolve_model(
