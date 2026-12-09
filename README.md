@@ -42,6 +42,59 @@ API contract testing · Endpoint coverage · Regression detection · MIT license
 [Quality evidence](#quality-and-hardware-validation) ·
 [Documentation](#documentation)
 
+## What's new in v1.0.0
+
+**A stable SDK. A reproducible validation workflow.
+A clear path toward safer hardware conformance.**
+
+| Capability | Status |
+| --- | --- |
+| Python SDK public API | Stable |
+| Read-only API conformance | Available |
+| Hardware capability profiles | Available |
+| Write planning and dry-run reports | Available |
+| Offline write planning comparison | Available |
+| Transactional write conformance | Experimental |
+| Automated live write testing | Not enabled |
+
+The SDK implements 15 REST endpoints: four read
+operations and eleven explicitly invoked write operations.
+
+The new write planning toolkit verifies configuration
+contracts and hardware capabilities without modifying
+device settings.
+
+Development validation completed on two physical
+Pironman 5 Max devices running vendor software 1.3.21:
+
+- Four successful dry-run profiles.
+- Forty-four endpoint planning entries.
+- Twenty-two unique device and endpoint combinations.
+- Zero failed planning checks.
+- Zero physical writes during dry-run.
+
+### Choose your validation workflow
+
+| Command | Purpose |
+| --- | --- |
+| `pironman-conformance` | Live read-only API testing |
+| `pironman-report` | Structured test reporting |
+| `pironman-compatibility` | Read API regression detection |
+| `pironman-write-conformance` | Read-only write planning |
+| `pironman-write-compatibility` | Offline planning comparison |
+
+The transactional execution and recovery modules remain
+experimental and are not part of the stable public API.
+
+The write planning command does not perform hardware
+writes. Planning success is not proof of write execution
+or restoration compatibility.
+
+[Write conformance guide](docs/write-conformance.md) ·
+[Write compatibility guide](docs/write-compatibility.md) ·
+[Physical validation](docs/hardware-validation.md) ·
+[Release scope](docs/v1.0.0-release-readiness.md)
+
 ## Get started
 
 **Choose the outcome you want to achieve.**
@@ -156,7 +209,7 @@ python -m pip install python-pironman
 For reproducible deployments, pin a specific version:
 
 ```bash
-python -m pip install python-pironman==0.7.0
+python -m pip install python-pironman==1.0.0
 ```
 
 ### 2. Connect
@@ -243,7 +296,7 @@ Requires Python 3.12 or newer.
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-python -m pip install "python-pironman[conformance]==0.7.0"
+python -m pip install "python-pironman[conformance]==1.0.0"
 ```
 
 No repository checkout is required.

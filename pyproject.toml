@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "python-pironman"
-version = "0.8.0"
+version = "1.0.0"
 description = "Async Python client for the SunFounder Pironman REST API"
 readme = "README.md"
 requires-python = ">=3.12"
@@ -18,7 +18,7 @@ dependencies = [
     "yarl>=1.12,<2"
 ]
 classifiers = [
-    "Development Status :: 2 - Pre-Alpha",
+    "Development Status :: 5 - Production/Stable",
     "Programming Language :: Python :: 3",
     "Typing :: Typed"
 ]

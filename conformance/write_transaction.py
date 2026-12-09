@@ -173,6 +173,17 @@ async def execute_transaction(
         await write(target)
         write_verified = same_setting(await read(), target)
 
+        if not write_verified:
+            # An acknowledged request without the expected readback
+            # may still be pending. Preserve recovery evidence and
+            # avoid additional writes until its state is resolved.
+            return TransactionResult(
+                endpoint,
+                TransactionStatus.RECOVERY_REQUIRED,
+                False,
+                False,
+            )
+
     except Exception:
         # A timed-out request may still be pending at the vendor.
         # Do not attempt another write or clear recovery evidence.

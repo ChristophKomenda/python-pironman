@@ -51,6 +51,8 @@ PY
     "$BIN/pironman-conformance" --help
     "$BIN/pironman-report" --help
     "$BIN/pironman-compatibility" --help
+    "$BIN/pironman-write-conformance" --help
+    "$BIN/pironman-write-compatibility" --help
 )
 
 if [ -n "${PIRONMAN_CI_LOCK_DIR:-}" ]; then
