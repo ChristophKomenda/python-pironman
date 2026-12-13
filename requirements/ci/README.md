@@ -21,8 +21,8 @@ Install reviewed lockfiles using `pip install --require-hashes`.
 Lockfiles are specific to their supported Python and CI
 platform environment.
 
-The lockfile generation environment is a separate bootstrap
-trust boundary. Its dependencies require additional hardening.
+The lockfile generation environment uses independently reviewed,
+hash-pinned bootstrap lockfiles.
 
 ## Runtime compatibility
 
@@ -43,7 +43,27 @@ installing the corresponding dependency lockfile.
 CI distribution builds use `--no-isolation` with the build
 backend already installed from a reviewed lockfile.
 
-The lockfile generator remains a separate bootstrap trust
-boundary. Regenerated lockfiles must be reviewed before adoption.
+The lockfile generator remains a separate bootstrap trust boundary.
+Its environment is installed from reviewed bootstrap lockfiles.
+Regenerated lockfiles must be reviewed before adoption.
 
 These controls do not change downstream package requirements.
+
+## Bootstrap and local wheel integrity
+
+The `bootstrap/` directory contains Python-specific lockfiles for
+pip-tools and its transitive dependencies.
+
+The bootstrap environment is isolated from the runner environment.
+All bootstrap packages are installed with mandatory SHA-256 hashes.
+
+CI workflow SDK installations build wheels without build isolation
+using previously hash-verified build dependencies.
+
+Locally generated wheels are installed with `--no-index`,
+`--no-deps` and `--require-hashes`.
+
+The wheel hash verifies local artifact integrity. It does not
+independently establish source authenticity or reproducible builds.
+
+Downstream installation requirements remain unchanged.

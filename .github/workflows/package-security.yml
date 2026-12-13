@@ -91,7 +91,13 @@ jobs:
 
           "$PY" -m pip install --require-hashes --only-binary=:all: \
             -r requirements/ci/locks/runtime-py3.13.txt
-          "$PY" -m pip install --no-deps dist/*.whl
+          WHEEL_REQUIREMENTS="$(mktemp "$RUNNER_TEMP/wheel-requirements-XXXXXX")"
+
+          python scripts/wheel-requirement.py dist/*.whl \
+            > "$WHEEL_REQUIREMENTS"
+
+          "$PY" -m pip install --no-index --no-deps --require-hashes \
+            -r "$WHEEL_REQUIREMENTS"
           "$PY" -m pip check
 
           cd "$RUNNER_TEMP"
