@@ -31,7 +31,26 @@ jobs:
           python-version: ${{ matrix.python-version }}
 
       - name: Install lockfile generator
-        run: python -m pip install pip-tools
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          (
+            cd requirements/ci/bootstrap
+            sha256sum --check SHA256SUMS
+          )
+
+          python -m venv "$RUNNER_TEMP/lock-bootstrap"
+
+          BOOTSTRAP="$RUNNER_TEMP/lock-bootstrap/bin/python"
+
+          "$BOOTSTRAP" -m pip install \
+            --require-hashes \
+            --force-reinstall \
+            --only-binary=:all: \
+            -r "requirements/ci/bootstrap/pip-tools-py${{ matrix.python-version }}.txt"
+
+          "$BOOTSTRAP" -m pip check
 
       - name: Generate hash-verified lockfiles
         shell: bash
@@ -44,7 +63,7 @@ jobs:
 
             NAME="$(basename "$INPUT" .in)"
 
-            python -m piptools compile \
+            "$RUNNER_TEMP/lock-bootstrap/bin/python" -m piptools compile \
               --generate-hashes \
               --resolver=backtracking \
               --allow-unsafe \
