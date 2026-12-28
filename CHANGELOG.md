@@ -1,5 +1,31 @@
 # Changelog
 
+## v1.1.0-alpha.1 — Ultra read-only development preview (unreleased)
+
+This candidate prepares optional telemetry for the Pironman 5 Ultra
+and PiPower 5. The published stable release remains v1.0.1.
+
+### Added
+
+- Recognize explicit Ultra and the vendor's legacy UPS variant identifiers.
+- Read optional API version metadata through `async_get_api_info()`.
+- Normalize reported PiPower 5 voltage, current, battery level and source.
+- Derive input and output power only from paired valid measurements.
+- Register the optional read-only route in the SDK conformance inventory.
+
+### Validation and limitations
+
+- Existing SDK signatures and runtime dependencies remain unchanged.
+- The new read-only endpoint and telemetry use synthetic contract tests.
+- No physical Ultra/PiPower 5 runtime validation or new write support is claimed.
+- The new endpoint has no mapped physical live tests yet.
+- Extended diagnostics from SunFounder pm_auto #31 remain separate.
+
+The candidate must pass the existing CI and release-integrity gates
+before any optional pre-release publication. Stable release and Home
+Assistant dependency migration require physical validation and verified
+published package provenance, respectively.
+
 ## v1.0.1 — Reliability & Compatibility
 
 This maintenance release strengthens hardware model
