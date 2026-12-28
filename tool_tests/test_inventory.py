@@ -9,10 +9,10 @@ from pironman import PironmanClient
 
 
 def test_inventory_counts() -> None:
-    assert len(ENDPOINTS) == 15
-    assert sum(item.method == "GET" for item in ENDPOINTS) == 4
+    assert len(ENDPOINTS) == 16
+    assert sum(item.method == "GET" for item in ENDPOINTS) == 5
     assert sum(item.method == "POST" for item in ENDPOINTS) == 11
-    assert len({item.path for item in ENDPOINTS}) == 15
+    assert len({item.path for item in ENDPOINTS}) == 16
 
 
 def test_inventory_sdk_methods_exist() -> None:

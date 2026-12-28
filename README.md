@@ -57,8 +57,10 @@ A clear path toward safer hardware conformance.**
 | Transactional write conformance | Experimental |
 | Automated live write testing | Not enabled |
 
-The SDK implements 15 REST endpoints: four read
+The stable SDK implements 15 REST endpoints: four read
 operations and eleven explicitly invoked write operations.
+The development preview adds an optional read-only API metadata endpoint;
+see the [Ultra preview](docs/ultra-read-only-preview.md) for validation status.
 
 The new write planning toolkit verifies configuration
 contracts and hardware capabilities without modifying

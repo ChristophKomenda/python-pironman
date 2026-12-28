@@ -107,6 +107,7 @@ async def test_model_recognition(live_options: LiveOptions) -> None:
                 "mini",
                 "max",
                 "pro_max",
+                "ultra",
             }
 
 

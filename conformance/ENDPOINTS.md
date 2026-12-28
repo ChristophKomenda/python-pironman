@@ -8,6 +8,7 @@ Scope: implemented SDK endpoints, not all vendor routes.
 | GET | `/api/v1.0/get-data` | `async_get_data` | 3 |
 | GET | `/api/v1.0/get-config` | `async_get_config` | 2 |
 | GET | `/api/v1.0/get-ips` | `async_get_ips` | 3 |
+| GET | `/api/v1.0/get-api-info` | `async_get_api_info` | 0 |
 | POST | `/api/v1.0/set-fan-mode` | `async_set_fan_mode` | 0 |
 | POST | `/api/v1.0/set-fan-led` | `async_set_fan_led` | 0 |
 | POST | `/api/v1.0/set-rgb-enable` | `async_set_rgb_enabled` | 0 |
