@@ -122,6 +122,25 @@ def test_network() -> None:
     assert validate_payload("get-ips", {"mac_eth0": 123})
 
 
+def test_api_info_metadata() -> None:
+    assert not validate_payload(
+        "get-api-info",
+        {
+            "api_version": "1.0",
+            "dashboard_version": None,
+            "device_software_version": "1.4.4",
+            "device_id": "pironman5-ultra",
+            "schema_version": "1.0",
+            "future_field": True,
+        },
+        strict=True,
+    )
+    assert not validate_payload("get-api-info", {})
+    assert validate_payload("get-api-info", {"schema_version": 1}) == [
+        Violation("schema_version", "expected string"),
+    ]
+
+
 def test_non_object() -> None:
     assert validate_payload("get-data", []) == [Violation("$", "expected object")]
 

@@ -63,3 +63,27 @@ class PironmanDeviceInfo:
             return None
 
         return peripheral.strip().casefold() in self.peripherals
+
+
+@dataclass(frozen=True, slots=True)
+class PironmanAPIInfo:
+    """Optional version metadata from the vendor get-api-info endpoint."""
+
+    api_version: str | None
+    dashboard_version: str | None
+    device_software_version: str | None
+    device_id: str | None
+    schema_version: str | None
+
+    @classmethod
+    def from_api(cls, data: Mapping[str, object]) -> "PironmanAPIInfo":
+        """Keep missing/invalid metadata unknown; ignore unrelated fields."""
+        return cls(
+            api_version=_optional_string(data.get("api_version")),
+            dashboard_version=_optional_string(data.get("dashboard_version")),
+            device_software_version=_optional_string(
+                data.get("device_software_version")
+            ),
+            device_id=_optional_string(data.get("device_id")),
+            schema_version=_optional_string(data.get("schema_version")),
+        )

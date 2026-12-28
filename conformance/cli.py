@@ -85,7 +85,7 @@ def create_parser() -> argparse.ArgumentParser:
 
     parser.add_argument(
         "--model",
-        choices=("base", "mini", "max", "pro_max"),
+        choices=("base", "mini", "max", "pro_max", "ultra"),
     )
 
     parser.add_argument(

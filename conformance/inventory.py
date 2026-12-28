@@ -53,6 +53,7 @@ ENDPOINTS = (
             "test_identity_repeatability",
         ),
     ),
+    Endpoint("GET", "get-api-info", "async_get_api_info"),
     Endpoint("POST", "set-fan-mode", "async_set_fan_mode"),
     Endpoint("POST", "set-fan-led", "async_set_fan_led"),
     Endpoint("POST", "set-rgb-enable", "async_set_rgb_enabled"),

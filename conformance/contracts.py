@@ -39,6 +39,7 @@ def validate_payload(
         "get-data",
         "get-config",
         "get-ips",
+        "get-api-info",
     }
 
     if endpoint not in supported:
@@ -68,6 +69,19 @@ def validate_payload(
 
         if strict and not payload:
             issues.append(Violation("$", "empty device metadata"))
+
+    if endpoint == "get-api-info":
+        for name in (
+            "api_version",
+            "dashboard_version",
+            "device_software_version",
+            "device_id",
+            "schema_version",
+        ):
+            value = payload.get(name)
+
+            if value is not None and not isinstance(value, str):
+                issues.append(Violation(name, "expected string"))
 
     if endpoint == "get-data":
         for name in (

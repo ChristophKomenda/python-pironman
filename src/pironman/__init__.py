@@ -1,7 +1,7 @@
 """Asynchronous Python library for the Pironman REST API."""
 
 from .client import PironmanClient
-from .device import PironmanDeviceInfo
+from .device import PironmanAPIInfo, PironmanDeviceInfo
 from .exceptions import (
     PironmanAPIError,
     PironmanConnectionError,
@@ -11,9 +11,11 @@ from .exceptions import (
 )
 from .identity import extract_device_identity, normalize_mac
 from .measurement import PironmanMeasurements, numeric_measurement
+from .power import power_measurements
 
 __all__ = [
     "PironmanAPIError",
+    "PironmanAPIInfo",
     "PironmanClient",
     "PironmanConnectionError",
     "PironmanDeviceInfo",
@@ -24,4 +26,5 @@ __all__ = [
     "extract_device_identity",
     "normalize_mac",
     "numeric_measurement",
+    "power_measurements",
 ]
