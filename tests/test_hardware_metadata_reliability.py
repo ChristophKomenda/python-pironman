@@ -47,7 +47,7 @@ from pironman.models import detect_model, resolve_model
         ),
         (
             {"id": "pironman5-ultra", "name": "Pironman 5"},
-            None,
+            "ultra",
         ),
         (
             {"id": "pironman5-ultra", "name": "Pironman 5 Max"},

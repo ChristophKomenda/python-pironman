@@ -7,7 +7,7 @@ import aiohttp
 from yarl import URL
 
 from .const import API_PATH, DEFAULT_PORT, DEFAULT_TIMEOUT
-from .device import PironmanDeviceInfo
+from .device import PironmanAPIInfo, PironmanDeviceInfo
 from .exceptions import (
     PironmanAPIError,
     PironmanConnectionError,
@@ -104,6 +104,10 @@ class PironmanClient:
     async def async_get_device_info(self) -> dict[str, Any]:
         """Return device metadata."""
         return await self._async_get_object("get-device-info")
+
+    async def async_get_api_info(self) -> PironmanAPIInfo:
+        """Read optional version metadata; older dashboards may return 404."""
+        return PironmanAPIInfo.from_api(await self._async_get_object("get-api-info"))
 
     async def async_get_data(self) -> dict[str, Any]:
         """Return current hardware measurements."""
