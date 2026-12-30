@@ -5,6 +5,12 @@
 An independent, asynchronous Python SDK and API
 conformance toolkit for SunFounder Pironman hardware.
 
+**Get started with the Python SDK:** `python -m pip install python-pironman`
+
+[PyPI package](https://pypi.org/project/python-pironman/) · [Quick start](#quick-start) · [API validation workflow](#validate-your-api)
+
+Using Home Assistant instead? [Install the separate Pironman 5 integration](https://my.home-assistant.io/redirect/marketplace_repository/?owner=ChristophKomenda&repository=pironman5-homeassistant-container&category=integration) via HACS / Marketplace; Home Assistant manages the SDK dependency.
+
 - **Build:** turn local hardware data into useful Python applications.
 - **Validate:** verify API behavior and detect compatibility regressions.
 - **Ship with confidence:** make integration decisions based on
