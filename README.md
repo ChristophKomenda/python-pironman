@@ -11,6 +11,14 @@ conformance toolkit for SunFounder Pironman hardware.
 
 Using Home Assistant instead? [Install the separate Pironman 5 integration](https://my.home-assistant.io/redirect/marketplace_repository/?owner=ChristophKomenda&repository=pironman5-homeassistant-container&category=integration) via HACS / Marketplace; Home Assistant manages the SDK dependency.
 
+[![PyPI](https://img.shields.io/pypi/v/python-pironman?logo=pypi&logoColor=white)](https://pypi.org/project/python-pironman/)
+[![Python](https://img.shields.io/pypi/pyversions/python-pironman)](https://pypi.org/project/python-pironman/)
+[![Tests](https://github.com/ChristophKomenda/python-pironman/actions/workflows/tests.yml/badge.svg)](https://github.com/ChristophKomenda/python-pironman/actions/workflows/tests.yml)
+[![Package security & API contract](https://github.com/ChristophKomenda/python-pironman/actions/workflows/package-security.yml/badge.svg?branch=main)](https://github.com/ChristophKomenda/python-pironman/actions/workflows/package-security.yml)
+[![CodeQL](https://github.com/ChristophKomenda/python-pironman/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/ChristophKomenda/python-pironman/actions/workflows/codeql.yml)
+[![License](https://img.shields.io/github/license/ChristophKomenda/python-pironman)](LICENSE)
+[![GitHub Release](https://img.shields.io/github/v/release/ChristophKomenda/python-pironman)](https://github.com/ChristophKomenda/python-pironman/releases)
+
 - **Build:** turn local hardware data into useful Python applications.
 - **Validate:** verify API behavior and detect compatibility regressions.
 - **Ship with confidence:** make integration decisions based on
@@ -27,12 +35,6 @@ Using Home Assistant instead? [Install the separate Pironman 5 integration](http
 The conformance toolkit is optional.
 Applications using only the SDK do not need
 the additional testing dependencies.
-
-[![PyPI](https://img.shields.io/pypi/v/python-pironman?logo=pypi&logoColor=white)](https://pypi.org/project/python-pironman/)
-[![Python](https://img.shields.io/pypi/pyversions/python-pironman)](https://pypi.org/project/python-pironman/)
-[![Tests](https://github.com/ChristophKomenda/python-pironman/actions/workflows/tests.yml/badge.svg)](https://github.com/ChristophKomenda/python-pironman/actions/workflows/tests.yml)
-[![License](https://img.shields.io/github/license/ChristophKomenda/python-pironman)](LICENSE)
-[![GitHub Release](https://img.shields.io/github/v/release/ChristophKomenda/python-pironman)](https://github.com/ChristophKomenda/python-pironman/releases)
 
 [![SDK Statement Coverage](https://img.shields.io/badge/v0.7.0%20SDK%20statements-100%25-brightgreen)](https://github.com/ChristophKomenda/python-pironman/releases/tag/v0.7.0)
 [![SDK Branch Coverage](https://img.shields.io/badge/v0.7.0%20SDK%20branches-100%25-brightgreen)](https://github.com/ChristophKomenda/python-pironman/releases/tag/v0.7.0)
