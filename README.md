@@ -19,7 +19,6 @@ Using Home Assistant instead? [Install the separate Pironman 5 integration](http
 [![License](https://img.shields.io/github/license/ChristophKomenda/python-pironman)](LICENSE)
 [![GitHub Release](https://img.shields.io/github/v/release/ChristophKomenda/python-pironman)](https://github.com/ChristophKomenda/python-pironman/releases)
 
-
 - **Build:** turn local hardware data into useful Python applications.
 - **Validate:** verify API behavior and detect compatibility regressions.
 - **Ship with confidence:** make integration decisions based on
