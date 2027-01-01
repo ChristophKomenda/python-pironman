@@ -152,6 +152,15 @@ class PironmanClient:
             "set-oled-rotation",
             "set-oled-pages",
             "set-oled-sleep-timeout",
+            "set-temperature-unit",
+            "set-rgb-led-count",
+            "set-rgb-matrix-enable",
+            "set-rgb-matrix-style",
+            "set-rgb-matrix-color",
+            "set-rgb-matrix-color2",
+            "set-rgb-matrix-brightness",
+            "set-rgb-matrix-speed",
+            "set-oled-disk",
         }
 
         if endpoint not in supported:
@@ -278,3 +287,93 @@ class PironmanClient:
             raise ValueError("OLED timeout must be a non-negative integer")
 
         return await self.async_post("set-oled-sleep-timeout", {"timeout": timeout})
+
+    async def async_set_temperature_unit(self, unit: str) -> dict[str, Any]:
+        """Set the vendor temperature unit to C or F (preview)."""
+        if not isinstance(unit, str) or unit.upper() not in ("C", "F"):
+            raise ValueError("Temperature unit must be C or F")
+
+        return await self.async_post("set-temperature-unit", {"unit": unit.upper()})
+
+    async def async_set_rgb_led_count(self, count: int) -> dict[str, Any]:
+        """Set LED count; callers must check device-specific limits (preview)."""
+        if type(count) is not int or count < 1:
+            raise ValueError("RGB LED count must be a positive integer")
+
+        return await self.async_post("set-rgb-led-count", {"led_count": count})
+
+    async def async_set_rgb_matrix_enabled(self, enabled: bool) -> dict[str, Any]:
+        """Enable or disable the RGB matrix (preview)."""
+        if not isinstance(enabled, bool):
+            raise ValueError("RGB matrix enabled must be boolean")
+
+        return await self.async_post("set-rgb-matrix-enable", {"enable": enabled})
+
+    async def async_set_rgb_matrix_style(self, style: str) -> dict[str, Any]:
+        """Set an RGB matrix effect supported by the vendor (preview)."""
+        if style not in (
+            "solid",
+            "breathing",
+            "rainbow",
+            "rainbow_reverse",
+            "spin",
+            "dual_spin",
+            "rainbow_spin",
+            "shift_spin",
+        ):
+            raise ValueError("Unsupported RGB matrix style")
+
+        return await self.async_post("set-rgb-matrix-style", {"style": style})
+
+    @staticmethod
+    def _normalize_matrix_color(color: str) -> str:
+        """Validate and normalize an RGB matrix color."""
+        if (
+            not isinstance(color, str)
+            or len(color) != 7
+            or not color.startswith("#")
+            or any(c not in "0123456789abcdefABCDEF" for c in color[1:])
+        ):
+            raise ValueError("RGB matrix color must use #RRGGBB notation")
+
+        return color.lower()
+
+    async def async_set_rgb_matrix_color(self, color: str) -> dict[str, Any]:
+        """Set the primary RGB matrix color (preview)."""
+        return await self.async_post(
+            "set-rgb-matrix-color", {"color": self._normalize_matrix_color(color)}
+        )
+
+    async def async_set_rgb_matrix_color2(self, color: str) -> dict[str, Any]:
+        """Set the secondary RGB matrix color (preview)."""
+        return await self.async_post(
+            "set-rgb-matrix-color2", {"color": self._normalize_matrix_color(color)}
+        )
+
+    async def async_set_rgb_matrix_brightness(self, brightness: int) -> dict[str, Any]:
+        """Set RGB matrix brightness from 0 to 100 (preview)."""
+        if type(brightness) is not int or not 0 <= brightness <= 100:
+            raise ValueError("Matrix brightness must be an integer from 0 to 100")
+
+        return await self.async_post(
+            "set-rgb-matrix-brightness", {"brightness": brightness}
+        )
+
+    async def async_set_rgb_matrix_speed(self, speed: int) -> dict[str, Any]:
+        """Set RGB matrix effect speed from 0 to 100 (preview)."""
+        if type(speed) is not int or not 0 <= speed <= 100:
+            raise ValueError("Matrix speed must be an integer from 0 to 100")
+
+        return await self.async_post("set-rgb-matrix-speed", {"speed": speed})
+
+    async def async_set_oled_disk(self, disk: str | None) -> dict[str, Any]:
+        """Select a vendor-reported disk or aggregate (legacy API preview)."""
+        if disk is not None and (
+            not isinstance(disk, str)
+            or not disk
+            or disk != disk.strip()
+            or not disk.isprintable()
+        ):
+            raise ValueError("OLED disk must be a non-empty disk name or None")
+
+        return await self.async_post("set-oled-disk", {"disk": disk})
