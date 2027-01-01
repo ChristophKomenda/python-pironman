@@ -69,6 +69,10 @@ The stable SDK implements 15 REST endpoints: four read
 operations and eleven explicitly invoked write operations.
 The development preview adds an optional read-only API metadata endpoint;
 see the [Ultra preview](docs/ultra-read-only-preview.md) for validation status.
+It also includes nine explicit [extended hardware controls](docs/write-api.md#extended-hardware-controls-development-preview)
+for temperature units, RGB LED count, RGB matrix and legacy OLED disk selection.
+These are offline-tested previews, excluded from write planning and without
+physical validation.
 
 The new write planning toolkit verifies configuration
 contracts and hardware capabilities without modifying
