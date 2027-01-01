@@ -1,6 +1,14 @@
 # Changelog
 
-## v1.1.0-alpha.1 — Ultra read-only development preview (unreleased)
+## v1.1.0-alpha.2 — Extended hardware control preview
+
+- Add nine explicit REST controls for temperature units, RGB LED count, RGB matrix enable, effects, primary/secondary color, brightness and speed, plus legacy OLED disk selection.
+- Register 25 SDK routes (5 GET, 20 POST). Preserve the established eleven-route write-planning, authorization and recovery boundary.
+- Validate input, HTTP payloads and failure handling offline. Full SDK and toolkit CI on Python 3.12–3.14 passed for PR #75.
+- No automatic writes or physical hardware validation; use only with confirmed model/firmware capabilities. OLED disk selection is deprecated by the vendor.
+- Existing runtime dependencies and public methods remain compatible. Stable v1.0.1 remains the recommended production release.
+
+## v1.1.0-alpha.1 — Ultra read-only development preview
 
 This candidate prepares optional telemetry for the Pironman 5 Ultra
 and PiPower 5. The published stable release remains v1.0.1.
