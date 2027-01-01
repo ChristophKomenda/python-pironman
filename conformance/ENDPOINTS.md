@@ -20,6 +20,16 @@ Scope: implemented SDK endpoints, not all vendor routes.
 | POST | `/api/v1.0/set-oled-rotation` | `async_set_oled_rotation` | 0 |
 | POST | `/api/v1.0/set-oled-pages` | `async_set_oled_pages` | 0 |
 | POST | `/api/v1.0/set-oled-sleep-timeout` | `async_set_oled_sleep_timeout` | 0 |
+| POST | `/api/v1.0/set-temperature-unit` | `async_set_temperature_unit` | 0 |
+| POST | `/api/v1.0/set-rgb-led-count` | `async_set_rgb_led_count` | 0 |
+| POST | `/api/v1.0/set-rgb-matrix-enable` | `async_set_rgb_matrix_enabled` | 0 |
+| POST | `/api/v1.0/set-rgb-matrix-style` | `async_set_rgb_matrix_style` | 0 |
+| POST | `/api/v1.0/set-rgb-matrix-color` | `async_set_rgb_matrix_color` | 0 |
+| POST | `/api/v1.0/set-rgb-matrix-color2` | `async_set_rgb_matrix_color2` | 0 |
+| POST | `/api/v1.0/set-rgb-matrix-brightness` | `async_set_rgb_matrix_brightness` | 0 |
+| POST | `/api/v1.0/set-rgb-matrix-speed` | `async_set_rgb_matrix_speed` | 0 |
+| POST | `/api/v1.0/set-oled-disk` | `async_set_oled_disk` | 0 |
 
 POST endpoints are not exercised by read-only conformance.
 Mapped tests are not proof of execution or success.
+Nine extended hardware preview routes are excluded from write planning.
