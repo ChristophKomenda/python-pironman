@@ -9,7 +9,7 @@ from conformance.hardware_profiles import (
     MAX_BINDINGS,
     resolve_hardware_profile,
 )
-from conformance.inventory import ENDPOINTS
+from conformance.inventory import ENDPOINTS, PREVIEW_WRITE_ENDPOINTS
 from conformance.write_adapter import extract_setting
 from pironman.device import PironmanDeviceInfo
 
@@ -70,7 +70,8 @@ EXPECTED = {
 def test_complete_write_inventory() -> None:
     expected = {endpoint.path for endpoint in ENDPOINTS if endpoint.method == "POST"}
 
-    assert set(MAX_BINDINGS) == expected
+    assert PREVIEW_WRITE_ENDPOINTS.isdisjoint(MAX_BINDINGS)
+    assert set(MAX_BINDINGS) | PREVIEW_WRITE_ENDPOINTS == expected
     assert len(MAX_BINDINGS) == 11
 
 
@@ -162,10 +163,11 @@ def test_direct_profile_version_mismatch() -> None:
         )
 
 
-def test_destructive_endpoint_denied() -> None:
+@pytest.mark.parametrize("endpoint", ["shutdown", *sorted(PREVIEW_WRITE_ENDPOINTS)])
+def test_unsupported_endpoint_denied(endpoint: str) -> None:
     with pytest.raises(ValueError):
         MAX_1_3_21.get_binding(
-            "shutdown",
+            endpoint,
             METADATA,
         )
 

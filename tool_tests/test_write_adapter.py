@@ -4,7 +4,7 @@ from unittest.mock import AsyncMock, MagicMock
 
 import pytest
 
-from conformance.inventory import ENDPOINTS
+from conformance.inventory import ENDPOINTS, PREVIEW_WRITE_ENDPOINTS
 from conformance.write_adapter import (
     SDK_METHODS,
     EndpointBinding,
@@ -68,7 +68,14 @@ def test_sdk_mapping_complete() -> None:
         if endpoint.method == "POST"
     }
 
-    assert dict(SDK_METHODS) == expected
+    assert PREVIEW_WRITE_ENDPOINTS <= expected.keys()
+    assert len(PREVIEW_WRITE_ENDPOINTS) == 9
+    assert PREVIEW_WRITE_ENDPOINTS.isdisjoint(SDK_METHODS)
+    assert dict(SDK_METHODS) == {
+        path: method
+        for path, method in expected.items()
+        if path not in PREVIEW_WRITE_ENDPOINTS
+    }
     assert len(SDK_METHODS) == 11
 
     for method in SDK_METHODS.values():

@@ -4,7 +4,7 @@ from dataclasses import replace
 
 import pytest
 
-from conformance.inventory import ENDPOINTS
+from conformance.inventory import ENDPOINTS, PREVIEW_WRITE_ENDPOINTS
 from conformance.write_policy import (
     WRITE_RULES,
     WriteAuthorization,
@@ -24,7 +24,8 @@ FULL = replace(SAFE, profile=WriteProfile.WRITE_FULL)
 
 def test_inventory_complete() -> None:
     expected = {endpoint.path for endpoint in ENDPOINTS if endpoint.method == "POST"}
-    assert set(WRITE_RULES) == expected
+    assert PREVIEW_WRITE_ENDPOINTS.isdisjoint(WRITE_RULES)
+    assert set(WRITE_RULES) | PREVIEW_WRITE_ENDPOINTS == expected
     assert len(WRITE_RULES) == 11
 
 
@@ -123,7 +124,7 @@ def test_full_profile_allows_same_value_fan_mode() -> None:
 
 @pytest.mark.parametrize(
     "endpoint",
-    ["shutdown", "reboot", "delete-logs", "unknown"],
+    ["shutdown", "reboot", "delete-logs", "unknown", *sorted(PREVIEW_WRITE_ENDPOINTS)],
 )
 def test_unsupported_operations_denied(endpoint: str) -> None:
     with pytest.raises(ValueError):
