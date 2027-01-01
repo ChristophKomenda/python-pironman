@@ -35,6 +35,8 @@ See [Hardware validation](hardware-validation.md).
 
 ## Extended hardware controls (development preview)
 
+**Experimental in the stable SDK 1.1.0.** Stable package status does not establish physical compatibility for these controls.
+
 These explicitly invoked methods expose nine additional vendor routes.
 They are contract-tested offline, not physically validated. Applications
 must check the firmware version, hardware capabilities and available

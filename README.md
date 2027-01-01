@@ -50,6 +50,17 @@ API contract testing · Endpoint coverage · Regression detection · MIT license
 [Quality evidence](#quality-and-hardware-validation) ·
 [Documentation](#documentation)
 
+## What's new in v1.1.0
+
+The package is stable for the established SDK interface and conformance workflow.
+Optional Ultra/PiPower 5 telemetry, API metadata and the nine extended hardware
+controls are **experimental**: tested with offline contracts, not physically
+validated. Explicit device capabilities and firmware support are required; no
+automatic writes or new hardware compatibility are claimed. Experimental writes
+remain outside the existing write-planning, authorization and recovery boundary.
+See the [endpoint inventory](conformance/ENDPOINTS.md) and
+[extended controls](docs/write-api.md#extended-hardware-controls-development-preview).
+
 ## What's new in v1.0.0
 
 **A stable SDK. A reproducible validation workflow.
@@ -65,9 +76,9 @@ A clear path toward safer hardware conformance.**
 | Transactional write conformance | Experimental |
 | Automated live write testing | Not enabled |
 
-The stable SDK implements 15 REST endpoints: four read
+The original stable v1.0.0 SDK implemented 15 REST endpoints: four read
 operations and eleven explicitly invoked write operations.
-The development preview adds an optional read-only API metadata endpoint;
+Version 1.1.0 adds an experimental optional read-only API metadata endpoint;
 see the [Ultra preview](docs/ultra-read-only-preview.md) for validation status.
 It also includes nine explicit [extended hardware controls](docs/write-api.md#extended-hardware-controls-development-preview)
 for temperature units, RGB LED count, RGB matrix and legacy OLED disk selection.
@@ -146,7 +157,7 @@ through HACS instead. Home Assistant manages its SDK dependency.
 - The local REST API is reachable from your application.
 - The default API port is 34001.
 
-The package is currently classified as pre-alpha.
+The established SDK is stable; the extended hardware features remain experimental.
 Pin versions for reproducible deployments.
 
 No cloud account or MQTT broker is required.
@@ -860,8 +871,8 @@ branch coverage or absence of defects.
 
 ### Development status
 
-The SDK is currently classified as pre-alpha
-in its Python package metadata.
+The SDK package is classified as stable for its established interface.
+Experimental hardware extensions require further physical validation.
 
 Physical validation is strongest for Pironman 5 Max.
 Additional hardware models and long-term reliability

@@ -1,6 +1,6 @@
 # Ultra read-only preview
 
-Development only; not a hardware-validated release.
+Experimental feature in SDK 1.1.0; not a hardware-validated compatibility claim.
 
 - Recognize explicit `pironman5-ultra` and the vendor's legacy `ups` variant.
 - `PironmanClient.async_get_api_info()` explicitly requests the optional
@@ -17,6 +17,6 @@ Vendor references: [product variants](https://github.com/sunfounder/pironman5/bl
 Extended diagnostics remain separate from this preview:
 [pm_auto #31](https://github.com/sunfounder/pm_auto/pull/31).
 
-Validation before release: full CI, verify actual supported capabilities and units
+Validation before graduating this feature from experimental status: full CI, verify actual supported capabilities and units
 on Ultra/PiPower 5 hardware, and regress existing Max/Pro Max devices.
 No firmware, configuration, shutdown or charging controls are added.
