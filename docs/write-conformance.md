@@ -41,8 +41,9 @@ Recovery information must be retained.
 
 ## Implementation status
 
-The policy foundation classifies all eleven implemented SDK
-write endpoints.
+The policy foundation classifies the eleven established SDK
+write-planning endpoints. The nine extended hardware preview routes
+are deliberately excluded from planning, transactions and recovery.
 
 It performs no network I/O and does not execute hardware writes.
 Authorization checks are not yet integrated with a live executor.
