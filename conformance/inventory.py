@@ -69,6 +69,31 @@ ENDPOINTS = (
         "set-oled-sleep-timeout",
         "async_set_oled_sleep_timeout",
     ),
+    Endpoint("POST", "set-temperature-unit", "async_set_temperature_unit"),
+    Endpoint("POST", "set-rgb-led-count", "async_set_rgb_led_count"),
+    Endpoint("POST", "set-rgb-matrix-enable", "async_set_rgb_matrix_enabled"),
+    Endpoint("POST", "set-rgb-matrix-style", "async_set_rgb_matrix_style"),
+    Endpoint("POST", "set-rgb-matrix-color", "async_set_rgb_matrix_color"),
+    Endpoint("POST", "set-rgb-matrix-color2", "async_set_rgb_matrix_color2"),
+    Endpoint("POST", "set-rgb-matrix-brightness", "async_set_rgb_matrix_brightness"),
+    Endpoint("POST", "set-rgb-matrix-speed", "async_set_rgb_matrix_speed"),
+    Endpoint("POST", "set-oled-disk", "async_set_oled_disk"),
+)
+
+
+# Preview controls are not eligible for transactional write planning.
+PREVIEW_WRITE_ENDPOINTS = frozenset(
+    {
+        "set-temperature-unit",
+        "set-rgb-led-count",
+        "set-rgb-matrix-enable",
+        "set-rgb-matrix-style",
+        "set-rgb-matrix-color",
+        "set-rgb-matrix-color2",
+        "set-rgb-matrix-brightness",
+        "set-rgb-matrix-speed",
+        "set-oled-disk",
+    }
 )
 
 
@@ -94,6 +119,7 @@ def render_inventory() -> str:
             "",
             "POST endpoints are not exercised by read-only conformance.",
             "Mapped tests are not proof of execution or success.",
+            "Nine extended hardware preview routes are excluded from write planning.",
             "",
         ]
     )
