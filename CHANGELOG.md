@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.1.0 — Stable SDK with experimental hardware extensions (2027-01-01)
+
+- Publish the established SDK and read-only conformance toolkit as a stable package. Existing API signatures and runtime dependencies remain compatible.
+- Include optional API metadata, Ultra/PiPower 5 telemetry and nine extended hardware controls as **experimental**, offline-tested features. No physical validation of these extensions or new hardware compatibility is claimed.
+- Preserve the existing eleven-route write-planning, authorization and recovery boundary. No automatic hardware writes are introduced.
+- Stable package status applies to the established interface, not to the experimental features. Hardware validation remains required before these features graduate from experimental status.
+
 ## v1.1.0-alpha.2 — Extended hardware control preview
 
 - Add nine explicit REST controls for temperature units, RGB LED count, RGB matrix enable, effects, primary/secondary color, brightness and speed, plus legacy OLED disk selection.
